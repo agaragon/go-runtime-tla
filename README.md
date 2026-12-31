@@ -304,3 +304,8 @@ model does not examine whether each architecture implements it correctly.
 - **`suspendg/`:** the goroutine leaves its thread on its own at most 3 times. Without this limit, TLC shows one that switches forever at the worst moment, a race the code accepts.
 - **`linux-cgo/`:** `dropm` and `needm`, as explained in section 4.
 - **Liveness assumptions.** The runtime makes progress, signals arrive and some land on a safe point. The models do not assume that a syscall returns, nor that sysmon helps, except in `CalibrateForEachPSysmon`.
+
+## License
+
+[MIT](LICENSE). The `.patch` files contain excerpts of the Go source, which is under the
+[Go project's BSD-style license](https://github.com/golang/go/blob/master/LICENSE).
