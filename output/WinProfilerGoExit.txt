@@ -1,0 +1,81 @@
+TLC2 Version 2026.12.31.144741 (rev: 7695719)
+Running breadth-first search Model-Checking with fp 85 and seed -3208642065120356433 with 1 worker on 4 cores with 2731MB heap and 64MB offheap memory (Linux 6.18.44-fc-v5796 amd64, Ubuntu 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Starting... (2026-12-31 20:39:35)
+Implied-temporal checking--satisfiability problem has 2 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-31 20:39:35.
+Error: Invariant ExitNeverHangs is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ qpc = [profiler |-> "q0", preemptor |-> "q0"]
+/\ lock = None
+/\ tpc = (t1 :> "go" @@ t2 :> "go")
+/\ scan = (t1 :> FALSE @@ t2 :> FALSE)
+/\ alive = TRUE
+/\ suspended = (t1 :> FALSE @@ t2 :> FALSE)
+/\ qt = [profiler |-> None, preemptor |-> None]
+/\ requested = (t1 :> {} @@ t2 :> {})
+
+State 2: <ExitGo1(t1) line 50, col 15 to line 51, col 79 of module SuspendExit>
+/\ qpc = [profiler |-> "q0", preemptor |-> "q0"]
+/\ lock = None
+/\ tpc = (t1 :> "exitLock" @@ t2 :> "go")
+/\ scan = (t1 :> FALSE @@ t2 :> FALSE)
+/\ alive = TRUE
+/\ suspended = (t1 :> FALSE @@ t2 :> FALSE)
+/\ qt = [profiler |-> None, preemptor |-> None]
+/\ requested = (t1 :> {} @@ t2 :> {})
+
+State 3: <Q0("profiler") line 70, col 10 to line 76, col 82 of module SuspendExit>
+/\ qpc = [profiler |-> "q1", preemptor |-> "q0"]
+/\ lock = None
+/\ tpc = (t1 :> "exitLock" @@ t2 :> "go")
+/\ scan = (t1 :> FALSE @@ t2 :> FALSE)
+/\ alive = TRUE
+/\ suspended = (t1 :> FALSE @@ t2 :> FALSE)
+/\ qt = [profiler |-> t1, preemptor |-> None]
+/\ requested = (t1 :> {} @@ t2 :> {})
+
+State 4: <Q1("profiler") line 77, col 10 to line 79, col 68 of module SuspendExit>
+/\ qpc = [profiler |-> "q2", preemptor |-> "q0"]
+/\ lock = None
+/\ tpc = (t1 :> "exitLock" @@ t2 :> "go")
+/\ scan = (t1 :> FALSE @@ t2 :> FALSE)
+/\ alive = TRUE
+/\ suspended = (t1 :> FALSE @@ t2 :> FALSE)
+/\ qt = [profiler |-> t1, preemptor |-> None]
+/\ requested = (t1 :> {} @@ t2 :> {})
+
+State 5: <Q2("profiler") line 80, col 10 to line 82, col 63 of module SuspendExit>
+/\ qpc = [profiler |-> "q3", preemptor |-> "q0"]
+/\ lock = None
+/\ tpc = (t1 :> "exitLock" @@ t2 :> "go")
+/\ scan = (t1 :> FALSE @@ t2 :> FALSE)
+/\ alive = TRUE
+/\ suspended = (t1 :> FALSE @@ t2 :> FALSE)
+/\ qt = [profiler |-> t1, preemptor |-> None]
+/\ requested = (t1 :> {"profiler"} @@ t2 :> {})
+
+State 6: <ExitGo2(t1) line 52, col 15 to line 54, col 66 of module SuspendExit>
+/\ qpc = [profiler |-> "q3", preemptor |-> "q0"]
+/\ lock = t1
+/\ tpc = (t1 :> "exitProc" @@ t2 :> "go")
+/\ scan = (t1 :> FALSE @@ t2 :> FALSE)
+/\ alive = FALSE
+/\ suspended = (t1 :> FALSE @@ t2 :> FALSE)
+/\ qt = [profiler |-> t1, preemptor |-> None]
+/\ requested = (t1 :> {"profiler"} @@ t2 :> {})
+
+State 7: <Kernel(t1) line 62, col 14 to line 64, col 72 of module SuspendExit>
+/\ qpc = [profiler |-> "q3", preemptor |-> "q0"]
+/\ lock = t1
+/\ tpc = (t1 :> "exitProc" @@ t2 :> "go")
+/\ scan = (t1 :> FALSE @@ t2 :> FALSE)
+/\ alive = FALSE
+/\ suspended = (t1 :> TRUE @@ t2 :> FALSE)
+/\ qt = [profiler |-> t1, preemptor |-> None]
+/\ requested = (t1 :> {"profiler"} @@ t2 :> {})
+
+966 states generated, 458 distinct states found, 171 states left on queue.
+The depth of the complete state graph search is 7.
+Finished in 01s at (2026-12-31 20:39:35)

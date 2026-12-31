@@ -1,0 +1,562 @@
+TLC2 Version 2026.12.31.144741 (rev: 7695719)
+Running breadth-first search Model-Checking with fp 8 and seed 9194801597829631407 with 1 worker on 4 cores with 2731MB heap and 64MB offheap memory (Linux 6.18.44-fc-v5796 amd64, Ubuntu 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Starting... (2026-12-31 20:39:04)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-31 20:39:04.
+Error: Invariant NoEmptyBlock is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ done = {}
+/\ nproc = 2
+/\ active = 0
+/\ cycle = 0
+/\ workUnits = 0
+/\ span = <<"-", "-">>
+/\ i = 0
+/\ pc = <<"idle", "idle">>
+/\ hasCleanup = 0
+/\ full = <<>>
+/\ gc = "off"
+/\ qGlobal = 0
+/\ acc = <<<<0, "no block">>>>
+/\ unswept = {}
+/\ gcp = 0
+/\ qLocal = <<0, 0>>
+/\ drained = TRUE
+/\ flushed = TRUE
+/\ local = <<<<<<0, "no block">>>>, <<<<0, "no block">>>>>>
+/\ staleCache = {}
+/\ queued = {}
+
+State 2: <NewCycle line 115, col 13 to line 119, col 59 of module Cleanup>
+/\ done = {}
+/\ nproc = 2
+/\ active = 1
+/\ cycle = 1
+/\ workUnits = 0
+/\ span = <<"-", "-">>
+/\ i = 0
+/\ pc = <<"idle", "idle">>
+/\ hasCleanup = 1
+/\ full = <<>>
+/\ gc = "caches"
+/\ qGlobal = 0
+/\ acc = <<<<0, "no block">>>>
+/\ unswept = {"s1", "s2"}
+/\ gcp = 1
+/\ qLocal = <<0, 0>>
+/\ drained = FALSE
+/\ flushed = TRUE
+/\ local = <<<<<<0, "no block">>>>, <<<<0, "no block">>>>>>
+/\ staleCache = 1..2
+/\ queued = {}
+
+State 3: <CleanCache(1) line 126, col 18 to line 129, col 89 of module Cleanup>
+/\ done = {}
+/\ nproc = 2
+/\ active = 1
+/\ cycle = 1
+/\ workUnits = 0
+/\ span = <<"-", "-">>
+/\ i = 0
+/\ pc = <<"idle", "idle">>
+/\ hasCleanup = 1
+/\ full = <<>>
+/\ gc = "caches"
+/\ qGlobal = 0
+/\ acc = <<<<0, "no block">>>>
+/\ unswept = {"s1", "s2"}
+/\ gcp = 1
+/\ qLocal = <<1, 0>>
+/\ drained = FALSE
+/\ flushed = FALSE
+/\ local = <<<<<<1, "cache">>>>, <<<<0, "no block">>>>>>
+/\ staleCache = {2}
+/\ queued = {<<1, "cache">>}
+
+State 4: <CleanCache(2) line 126, col 18 to line 129, col 89 of module Cleanup>
+/\ done = {}
+/\ nproc = 2
+/\ active = 1
+/\ cycle = 1
+/\ workUnits = 0
+/\ span = <<"-", "-">>
+/\ i = 0
+/\ pc = <<"idle", "idle">>
+/\ hasCleanup = 1
+/\ full = <<>>
+/\ gc = "caches"
+/\ qGlobal = 0
+/\ acc = <<<<0, "no block">>>>
+/\ unswept = {"s1", "s2"}
+/\ gcp = 1
+/\ qLocal = <<1, 0>>
+/\ drained = FALSE
+/\ flushed = FALSE
+/\ local = <<<<<<1, "cache">>>>, <<<<0, "no block">>>>>>
+/\ staleCache = {}
+/\ queued = {<<1, "cache">>}
+
+State 5: <BeginInMarkTerm(2) line 121, col 23 to line 124, col 105 of module Cleanup>
+/\ done = {}
+/\ nproc = 2
+/\ active = 2
+/\ cycle = 1
+/\ workUnits = 0
+/\ span = <<"-", "-">>
+/\ i = 0
+/\ pc = <<"idle", "take">>
+/\ hasCleanup = 1
+/\ full = <<>>
+/\ gc = "caches"
+/\ qGlobal = 0
+/\ acc = <<<<0, "no block">>>>
+/\ unswept = {"s1", "s2"}
+/\ gcp = 1
+/\ qLocal = <<1, 0>>
+/\ drained = FALSE
+/\ flushed = FALSE
+/\ local = <<<<<<1, "cache">>>>, <<<<0, "no block">>>>>>
+/\ staleCache = {}
+/\ queued = {<<1, "cache">>}
+
+State 6: <Take(2) line 75, col 12 to line 79, col 87 of module Cleanup>
+/\ done = {}
+/\ nproc = 2
+/\ active = 2
+/\ cycle = 1
+/\ workUnits = 0
+/\ span = <<"-", "s1">>
+/\ i = 0
+/\ pc = <<"idle", "sweep">>
+/\ hasCleanup = 1
+/\ full = <<>>
+/\ gc = "caches"
+/\ qGlobal = 0
+/\ acc = <<<<0, "no block">>>>
+/\ unswept = {"s2"}
+/\ gcp = 1
+/\ qLocal = <<1, 0>>
+/\ drained = FALSE
+/\ flushed = FALSE
+/\ local = <<<<<<1, "cache">>>>, <<<<0, "no block">>>>>>
+/\ staleCache = {}
+/\ queued = {<<1, "cache">>}
+
+State 7: <Sweep(2) line 80, col 13 to line 82, col 47 of module Cleanup>
+/\ done = {}
+/\ nproc = 2
+/\ active = 2
+/\ cycle = 1
+/\ workUnits = 0
+/\ span = <<"-", "-">>
+/\ i = 0
+/\ pc = <<"idle", "end">>
+/\ hasCleanup = 1
+/\ full = <<>>
+/\ gc = "caches"
+/\ qGlobal = 0
+/\ acc = <<<<0, "no block">>>>
+/\ unswept = {"s2"}
+/\ gcp = 1
+/\ qLocal = <<1, 1>>
+/\ drained = FALSE
+/\ flushed = FALSE
+/\ local = <<<<<<1, "cache">>>>, <<<<1, "s1">>>>>>
+/\ staleCache = {}
+/\ queued = {<<1, "s1">>, <<1, "cache">>}
+
+State 8: <End(2) line 86, col 11 to line 89, col 89 of module Cleanup>
+/\ done = {}
+/\ nproc = 2
+/\ active = 1
+/\ cycle = 1
+/\ workUnits = 0
+/\ span = <<"-", "-">>
+/\ i = 0
+/\ pc = <<"idle", "idle">>
+/\ hasCleanup = 1
+/\ full = <<>>
+/\ gc = "caches"
+/\ qGlobal = 0
+/\ acc = <<<<0, "no block">>>>
+/\ unswept = {"s2"}
+/\ gcp = 1
+/\ qLocal = <<1, 1>>
+/\ drained = FALSE
+/\ flushed = FALSE
+/\ local = <<<<<<1, "cache">>>>, <<<<1, "s1">>>>>>
+/\ staleCache = {}
+/\ queued = {<<1, "s1">>, <<1, "cache">>}
+
+State 9: <EndMarkTerm line 131, col 16 to line 133, col 81 of module Cleanup>
+/\ done = {}
+/\ nproc = 2
+/\ active = 1
+/\ cycle = 1
+/\ workUnits = 0
+/\ span = <<"-", "-">>
+/\ i = 0
+/\ pc = <<"end", "idle">>
+/\ hasCleanup = 1
+/\ full = <<>>
+/\ gc = "releasing"
+/\ qGlobal = 0
+/\ acc = <<<<0, "no block">>>>
+/\ unswept = {"s2"}
+/\ gcp = 1
+/\ qLocal = <<1, 1>>
+/\ drained = FALSE
+/\ flushed = FALSE
+/\ local = <<<<<<1, "cache">>>>, <<<<1, "s1">>>>>>
+/\ staleCache = {}
+/\ queued = {<<1, "s1">>, <<1, "cache">>}
+
+State 10: <End(1) line 86, col 11 to line 89, col 89 of module Cleanup>
+/\ done = {}
+/\ nproc = 2
+/\ active = 0
+/\ cycle = 1
+/\ workUnits = 0
+/\ span = <<"-", "-">>
+/\ i = 0
+/\ pc = <<"idle", "idle">>
+/\ hasCleanup = 1
+/\ full = <<>>
+/\ gc = "releasing"
+/\ qGlobal = 0
+/\ acc = <<<<0, "no block">>>>
+/\ unswept = {"s2"}
+/\ gcp = 1
+/\ qLocal = <<1, 1>>
+/\ drained = FALSE
+/\ flushed = FALSE
+/\ local = <<<<<<1, "cache">>>>, <<<<1, "s1">>>>>>
+/\ staleCache = {}
+/\ queued = {<<1, "s1">>, <<1, "cache">>}
+
+State 11: <ReleaseGcsema line 134, col 18 to line 135, col 82 of module Cleanup>
+/\ done = {}
+/\ nproc = 2
+/\ active = 0
+/\ cycle = 1
+/\ workUnits = 0
+/\ span = <<"-", "-">>
+/\ i = 0
+/\ pc = <<"idle", "idle">>
+/\ hasCleanup = 1
+/\ full = <<>>
+/\ gc = "off"
+/\ qGlobal = 0
+/\ acc = <<<<0, "no block">>>>
+/\ unswept = {"s2"}
+/\ gcp = 0
+/\ qLocal = <<1, 1>>
+/\ drained = FALSE
+/\ flushed = FALSE
+/\ local = <<<<<<1, "cache">>>>, <<<<1, "s1">>>>>>
+/\ staleCache = {}
+/\ queued = {<<1, "s1">>, <<1, "cache">>}
+
+State 12: <Shrink(1) line 146, col 5 to line 153, col 83 of module Cleanup>
+/\ done = {}
+/\ nproc = 1
+/\ active = 0
+/\ cycle = 1
+/\ workUnits = 1
+/\ span = <<"-", "-">>
+/\ i = 0
+/\ pc = <<"idle", "idle">>
+/\ hasCleanup = 1
+/\ full = <<<<<<1, "s1">>>>>>
+/\ gc = "off"
+/\ qGlobal = 1
+/\ acc = <<<<0, "no block">>>>
+/\ unswept = {"s2"}
+/\ gcp = 0
+/\ qLocal = <<1, 0>>
+/\ drained = FALSE
+/\ flushed = FALSE
+/\ local = <<<<<<1, "cache">>>>, <<<<0, "no block">>>>>>
+/\ staleCache = {}
+/\ queued = {<<1, "s1">>, <<1, "cache">>}
+
+State 13: <Shrink(2) line 146, col 5 to line 153, col 83 of module Cleanup>
+/\ done = {}
+/\ nproc = 2
+/\ active = 0
+/\ cycle = 1
+/\ workUnits = 1
+/\ span = <<"-", "-">>
+/\ i = 0
+/\ pc = <<"idle", "idle">>
+/\ hasCleanup = 1
+/\ full = <<<<<<1, "s1">>>>>>
+/\ gc = "off"
+/\ qGlobal = 1
+/\ acc = <<<<0, "no block">>>>
+/\ unswept = {"s2"}
+/\ gcp = 0
+/\ qLocal = <<1, 0>>
+/\ drained = FALSE
+/\ flushed = FALSE
+/\ local = <<<<<<1, "cache">>>>, <<<<0, "no block">>>>>>
+/\ staleCache = {}
+/\ queued = {<<1, "s1">>, <<1, "cache">>}
+
+State 14: <Begin(1) line 72, col 13 to line 74, col 95 of module Cleanup>
+/\ done = {}
+/\ nproc = 2
+/\ active = 1
+/\ cycle = 1
+/\ workUnits = 1
+/\ span = <<"-", "-">>
+/\ i = 0
+/\ pc = <<"take", "idle">>
+/\ hasCleanup = 1
+/\ full = <<<<<<1, "s1">>>>>>
+/\ gc = "off"
+/\ qGlobal = 1
+/\ acc = <<<<0, "no block">>>>
+/\ unswept = {"s2"}
+/\ gcp = 0
+/\ qLocal = <<1, 0>>
+/\ drained = FALSE
+/\ flushed = FALSE
+/\ local = <<<<<<1, "cache">>>>, <<<<0, "no block">>>>>>
+/\ staleCache = {}
+/\ queued = {<<1, "s1">>, <<1, "cache">>}
+
+State 15: <Begin(2) line 72, col 13 to line 74, col 95 of module Cleanup>
+/\ done = {}
+/\ nproc = 2
+/\ active = 2
+/\ cycle = 1
+/\ workUnits = 1
+/\ span = <<"-", "-">>
+/\ i = 0
+/\ pc = <<"take", "take">>
+/\ hasCleanup = 1
+/\ full = <<<<<<1, "s1">>>>>>
+/\ gc = "off"
+/\ qGlobal = 1
+/\ acc = <<<<0, "no block">>>>
+/\ unswept = {"s2"}
+/\ gcp = 0
+/\ qLocal = <<1, 0>>
+/\ drained = FALSE
+/\ flushed = FALSE
+/\ local = <<<<<<1, "cache">>>>, <<<<0, "no block">>>>>>
+/\ staleCache = {}
+/\ queued = {<<1, "s1">>, <<1, "cache">>}
+
+State 16: <Take(2) line 75, col 12 to line 79, col 87 of module Cleanup>
+/\ done = {}
+/\ nproc = 2
+/\ active = 2
+/\ cycle = 1
+/\ workUnits = 1
+/\ span = <<"-", "s2">>
+/\ i = 0
+/\ pc = <<"take", "sweep">>
+/\ hasCleanup = 1
+/\ full = <<<<<<1, "s1">>>>>>
+/\ gc = "off"
+/\ qGlobal = 1
+/\ acc = <<<<0, "no block">>>>
+/\ unswept = {}
+/\ gcp = 0
+/\ qLocal = <<1, 0>>
+/\ drained = FALSE
+/\ flushed = FALSE
+/\ local = <<<<<<1, "cache">>>>, <<<<0, "no block">>>>>>
+/\ staleCache = {}
+/\ queued = {<<1, "s1">>, <<1, "cache">>}
+
+State 17: <Take(1) line 75, col 12 to line 79, col 87 of module Cleanup>
+/\ done = {}
+/\ nproc = 2
+/\ active = 2
+/\ cycle = 1
+/\ workUnits = 1
+/\ span = <<"-", "s2">>
+/\ i = 0
+/\ pc = <<"drain", "sweep">>
+/\ hasCleanup = 1
+/\ full = <<<<<<1, "s1">>>>>>
+/\ gc = "off"
+/\ qGlobal = 1
+/\ acc = <<<<0, "no block">>>>
+/\ unswept = {}
+/\ gcp = 0
+/\ qLocal = <<1, 0>>
+/\ drained = FALSE
+/\ flushed = FALSE
+/\ local = <<<<<<1, "cache">>>>, <<<<0, "no block">>>>>>
+/\ staleCache = {}
+/\ queued = {<<1, "s1">>, <<1, "cache">>}
+
+State 18: <Drain(1) line 83, col 13 to line 84, col 94 of module Cleanup>
+/\ done = {}
+/\ nproc = 2
+/\ active = 2
+/\ cycle = 1
+/\ workUnits = 1
+/\ span = <<"-", "s2">>
+/\ i = 0
+/\ pc = <<"end", "sweep">>
+/\ hasCleanup = 1
+/\ full = <<<<<<1, "s1">>>>>>
+/\ gc = "off"
+/\ qGlobal = 1
+/\ acc = <<<<0, "no block">>>>
+/\ unswept = {}
+/\ gcp = 0
+/\ qLocal = <<1, 0>>
+/\ drained = TRUE
+/\ flushed = FALSE
+/\ local = <<<<<<1, "cache">>>>, <<<<0, "no block">>>>>>
+/\ staleCache = {}
+/\ queued = {<<1, "s1">>, <<1, "cache">>}
+
+State 19: <End(1) line 86, col 11 to line 89, col 89 of module Cleanup>
+/\ done = {}
+/\ nproc = 2
+/\ active = 1
+/\ cycle = 1
+/\ workUnits = 1
+/\ span = <<"-", "s2">>
+/\ i = 0
+/\ pc = <<"idle", "sweep">>
+/\ hasCleanup = 1
+/\ full = <<<<<<1, "s1">>>>>>
+/\ gc = "off"
+/\ qGlobal = 1
+/\ acc = <<<<0, "no block">>>>
+/\ unswept = {}
+/\ gcp = 0
+/\ qLocal = <<1, 0>>
+/\ drained = TRUE
+/\ flushed = FALSE
+/\ local = <<<<<<1, "cache">>>>, <<<<0, "no block">>>>>>
+/\ staleCache = {}
+/\ queued = {<<1, "s1">>, <<1, "cache">>}
+
+State 20: <Sweep(2) line 80, col 13 to line 82, col 47 of module Cleanup>
+/\ done = {}
+/\ nproc = 2
+/\ active = 1
+/\ cycle = 1
+/\ workUnits = 1
+/\ span = <<"-", "-">>
+/\ i = 0
+/\ pc = <<"idle", "end">>
+/\ hasCleanup = 1
+/\ full = <<<<<<1, "s1">>>>>>
+/\ gc = "off"
+/\ qGlobal = 1
+/\ acc = <<<<0, "no block">>>>
+/\ unswept = {}
+/\ gcp = 0
+/\ qLocal = <<1, 1>>
+/\ drained = TRUE
+/\ flushed = FALSE
+/\ local = <<<<<<1, "cache">>>>, <<<<1, "s2">>>>>>
+/\ staleCache = {}
+/\ queued = {<<1, "s1">>, <<1, "s2">>, <<1, "cache">>}
+
+State 21: <End(2) line 86, col 11 to line 89, col 89 of module Cleanup>
+/\ done = {}
+/\ nproc = 2
+/\ active = 0
+/\ cycle = 1
+/\ workUnits = 1
+/\ span = <<"-", "-">>
+/\ i = 1
+/\ pc = <<"idle", "flush">>
+/\ hasCleanup = 1
+/\ full = <<<<<<1, "s1">>>>>>
+/\ gc = "off"
+/\ qGlobal = 1
+/\ acc = <<<<0, "no block">>>>
+/\ unswept = {}
+/\ gcp = 0
+/\ qLocal = <<1, 1>>
+/\ drained = TRUE
+/\ flushed = FALSE
+/\ local = <<<<<<1, "cache">>>>, <<<<1, "s2">>>>>>
+/\ staleCache = {}
+/\ queued = {<<1, "s1">>, <<1, "s2">>, <<1, "cache">>}
+
+State 22: <Flush(2) line 93, col 3 to line 104, col 83 of module Cleanup>
+/\ done = {}
+/\ nproc = 2
+/\ active = 0
+/\ cycle = 1
+/\ workUnits = 1
+/\ span = <<"-", "-">>
+/\ i = 2
+/\ pc = <<"idle", "flush">>
+/\ hasCleanup = 1
+/\ full = <<<<<<1, "s1">>>>>>
+/\ gc = "off"
+/\ qGlobal = 1
+/\ acc = <<<<1, "cache">>>>
+/\ unswept = {}
+/\ gcp = 0
+/\ qLocal = <<1, 1>>
+/\ drained = TRUE
+/\ flushed = FALSE
+/\ local = <<<<<<0, "no block">>>>, <<<<1, "s2">>>>>>
+/\ staleCache = {}
+/\ queued = {<<1, "s1">>, <<1, "s2">>, <<1, "cache">>}
+
+State 23: <Flush(2) line 93, col 3 to line 104, col 83 of module Cleanup>
+/\ done = {}
+/\ nproc = 2
+/\ active = 0
+/\ cycle = 1
+/\ workUnits = 2
+/\ span = <<"-", "-">>
+/\ i = 3
+/\ pc = <<"idle", "flush">>
+/\ hasCleanup = 1
+/\ full = <<<<<<1, "s1">>>>, <<<<1, "cache">>, <<1, "s2">>>>>>
+/\ gc = "off"
+/\ qGlobal = 1
+/\ acc = <<>>
+/\ unswept = {}
+/\ gcp = 0
+/\ qLocal = <<1, 1>>
+/\ drained = TRUE
+/\ flushed = FALSE
+/\ local = <<<<<<0, "no block">>>>, <<<<0, "no block">>>>>>
+/\ staleCache = {}
+/\ queued = {<<1, "s1">>, <<1, "s2">>, <<1, "cache">>}
+
+State 24: <FlushEnd(2) line 106, col 3 to line 110, col 77 of module Cleanup>
+/\ done = {}
+/\ nproc = 2
+/\ active = 0
+/\ cycle = 1
+/\ workUnits = 3
+/\ span = <<"-", "-">>
+/\ i = 0
+/\ pc = <<"idle", "idle">>
+/\ hasCleanup = 1
+/\ full = <<<<<<1, "s1">>>>, <<<<1, "cache">>, <<1, "s2">>>>, <<>>>>
+/\ gc = "off"
+/\ qGlobal = 1
+/\ acc = <<<<0, "no block">>>>
+/\ unswept = {}
+/\ gcp = 0
+/\ qLocal = <<1, 1>>
+/\ drained = TRUE
+/\ flushed = TRUE
+/\ local = <<<<<<0, "no block">>>>, <<<<0, "no block">>>>>>
+/\ staleCache = {}
+/\ queued = {<<1, "s1">>, <<1, "s2">>, <<1, "cache">>}
+
+8676 states generated, 4092 distinct states found, 418 states left on queue.
+The depth of the complete state graph search is 24.
+Finished in 01s at (2026-12-31 20:39:05)

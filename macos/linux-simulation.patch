@@ -1,0 +1,68 @@
+--- a/src/runtime/proc.go
++++ b/src/runtime/proc.go
+@@ -2148,7 +2148,7 @@
+ 	checkdead()
+ 	unlock(&sched.lock)
+ 
+-	if GOOS == "darwin" || GOOS == "ios" {
++	if true {
+ 		// Make sure pendingPreemptSignals is correct when an M exits.
+ 		// For #41702.
+ 		if mp.signalPending.Load() != 0 {
+@@ -5393,7 +5393,7 @@
+ 
+ 	// On Darwin, wait for all pending preemption signals to
+ 	// be received. See issue #41702.
+-	if GOOS == "darwin" || GOOS == "ios" {
++	if true {
+ 		for pendingPreemptSignals.Load() > 0 {
+ 			osyield()
+ 		}
+--- a/src/runtime/signal_unix.go
++++ b/src/runtime/signal_unix.go
+@@ -353,7 +353,7 @@
+ 	gp.m.preemptGen.Add(1)
+ 	gp.m.signalPending.Store(0)
+ 
+-	if GOOS == "darwin" || GOOS == "ios" {
++	if true {
+ 		pendingPreemptSignals.Add(-1)
+ 	}
+ }
+@@ -375,15 +375,16 @@
+ 	// preemptM is best effort, so it's fine if we signal a stale M.
+ 	mp := gp.m
+ 	casfrom_Gscanstatus(gp, _Gscanrunning, _Grunning)
++	usleep(100) // SIMULATION: widens the window
+ 
+ 	// On Darwin, don't try to preempt threads during exec.
+ 	// Issue #41702.
+-	if GOOS == "darwin" || GOOS == "ios" {
++	if true {
+ 		execLock.rlock()
+ 	}
+ 
+ 	if mp.signalPending.CompareAndSwap(0, 1) {
+-		if GOOS == "darwin" || GOOS == "ios" {
++		if true {
+ 			pendingPreemptSignals.Add(1)
+ 		}
+ 
+@@ -395,7 +396,7 @@
+ 		signalM(mp, sigPreempt)
+ 	}
+ 
+-	if GOOS == "darwin" || GOOS == "ios" {
++	if true {
+ 		execLock.runlock()
+ 	}
+ }
+@@ -462,7 +463,7 @@
+ 			// no non-Go signal handler for sigPreempt.
+ 			// The default behavior for sigPreempt is to ignore
+ 			// the signal, so badsignal will be a no-op anyway.
+-			if GOOS == "darwin" || GOOS == "ios" {
++			if true {
+ 				pendingPreemptSignals.Add(-1)
+ 			}
+ 			return

@@ -1,0 +1,154 @@
+diff --git a/src/runtime/crash_cgo_test.go b/src/runtime/crash_cgo_test.go
+index 6e2c2dad2..2eca0e378 100644
+--- a/src/runtime/crash_cgo_test.go
++++ b/src/runtime/crash_cgo_test.go
+@@ -973,6 +973,23 @@ func TestNeedmDeadlock(t *testing.T) {
+ 	}
+ }
+ 
++// Test that a preemption signal received while a C thread is entering or
++// leaving Go does not prevent that thread from being preempted later.
++func TestCgoCallbackPreempt(t *testing.T) {
++	switch runtime.GOOS {
++	case "plan9", "windows":
++		t.Skipf("no signals on %s", runtime.GOOS)
++	}
++	if runtime.GOOS == "freebsd" && race.Enabled {
++		t.Skipf("race + cgo freebsd not supported. See https://go.dev/issue/73788.")
++	}
++	output := runTestProg(t, "testprogcgo", "CgoCallbackPreempt")
++	want := "OK\n"
++	if output != want {
++		t.Fatalf("want %s, got %s\n", want, output)
++	}
++}
++
+ func TestCgoNoCallback(t *testing.T) {
+ 	if runtime.GOOS == "freebsd" && race.Enabled {
+ 		t.Skipf("race + cgo freebsd not supported. See https://go.dev/issue/73788.")
+diff --git a/src/runtime/proc.go b/src/runtime/proc.go
+index 6d8fb0130..70fbf93c9 100644
+--- a/src/runtime/proc.go
++++ b/src/runtime/proc.go
+@@ -2533,6 +2533,12 @@ func needm(signal bool) {
+ 	asminit()
+ 	minit()
+ 
++	// A preemption signal sent to the thread that last used this M may
++	// have been dropped, because that thread had no g after dropm.
++	// Allow preemptM to signal this thread. This must follow minit,
++	// so that any later signal goes to the new procid.
++	mp.signalPending.Store(0)
++
+ 	// Emit a trace event for this dead -> syscall transition,
+ 	// but only if we're not in a signal handler.
+ 	//
+diff --git a/src/runtime/signal_unix.go b/src/runtime/signal_unix.go
+index ca981b3c5..9c1a990f1 100644
+--- a/src/runtime/signal_unix.go
++++ b/src/runtime/signal_unix.go
+@@ -465,6 +465,12 @@ func sigtrampgo(sig uint32, info *siginfo, ctx unsafe.Pointer) {
+ 			if GOOS == "darwin" || GOOS == "ios" {
+ 				pendingPreemptSignals.Add(-1)
+ 			}
++			if gp != nil {
++				// The M stays bound to this thread and will run Go
++				// again, so acknowledge the signal.
++				gp.m.preemptGen.Add(1)
++				gp.m.signalPending.Store(0)
++			}
+ 			return
+ 		}
+ 		c.fixsigcode(sig)
+diff --git a/src/runtime/testdata/testprogcgo/callback_preempt.go b/src/runtime/testdata/testprogcgo/callback_preempt.go
+new file mode 100644
+index 000000000..3df982bc5
+--- /dev/null
++++ b/src/runtime/testdata/testprogcgo/callback_preempt.go
+@@ -0,0 +1,86 @@
++// Copyright 2026 The Go Authors. All rights reserved.
++// Use of this source code is governed by a BSD-style
++// license that can be found in the LICENSE file.
++
++//go:build unix
++
++package main
++
++// Test that a preemption signal that arrives while a thread created by C
++// is entering or leaving Go does not disable later preemption signals.
++
++/*
++#include <pthread.h>
++#include <stddef.h>
++
++extern void goCallbackPreemptNop();
++extern void goCallbackPreemptSpin();
++
++static void* callbackPreemptThread(void* arg) {
++	int i, j;
++
++	for (i = 0; i < 20; i++) {
++		for (j = 0; j < 1000; j++) {
++			goCallbackPreemptNop();
++		}
++		goCallbackPreemptSpin();
++	}
++	return NULL;
++}
++
++static int startCallbackPreemptThread(pthread_t* t) {
++	return pthread_create(t, NULL, callbackPreemptThread, NULL);
++}
++
++static void joinCallbackPreemptThread(pthread_t* t) {
++	pthread_join(*t, NULL);
++}
++*/
++import "C"
++
++import (
++	"fmt"
++	"os"
++	"runtime"
++	"sync/atomic"
++)
++
++func init() {
++	register("CgoCallbackPreempt", CgoCallbackPreempt)
++}
++
++// callbackPreemptStops counts completed stop-the-worlds.
++var callbackPreemptStops atomic.Uint64
++
++//export goCallbackPreemptNop
++func goCallbackPreemptNop() {}
++
++//export goCallbackPreemptSpin
++func goCallbackPreemptSpin() {
++	// Wait for two more stops, so that at least one of them starts while
++	// this loop is running. The loop can only be stopped by a signal.
++	n := callbackPreemptStops.Load() + 2
++	for callbackPreemptStops.Load() < n {
++	}
++}
++
++func CgoCallbackPreempt() {
++	// The failure symptom is that ReadMemStats never returns. Instead of
++	// using an arbitrary timeout, let the test deadline expire.
++	var t C.pthread_t
++	if C.startCallbackPreemptThread(&t) != 0 {
++		fmt.Println("pthread_create failed")
++		os.Exit(1)
++	}
++	var done atomic.Bool
++	go func() {
++		C.joinCallbackPreemptThread(&t)
++		done.Store(true)
++	}()
++	var ms runtime.MemStats
++	for !done.Load() {
++		runtime.ReadMemStats(&ms)
++		callbackPreemptStops.Add(1)
++	}
++	fmt.Println("OK")
++}

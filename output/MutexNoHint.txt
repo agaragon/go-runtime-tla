@@ -1,0 +1,201 @@
+TLC2 Version 2026.12.31.144741 (rev: 7695719)
+Running breadth-first search Model-Checking with fp 101 and seed 1874786803654763060 with 1 worker on 4 cores with 2731MB heap and 64MB offheap memory (Linux 6.18.44-fc-v5796 amd64, Ubuntu 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Starting... (2026-12-31 20:39:11)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-31 20:39:11.
+Error: Deadlock reached.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ atTail = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ next = (m1 :> None @@ m2 :> None @@ m3 :> None)
+/\ antiStarve = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ left = (m1 :> 1 @@ m2 :> 1 @@ m3 :> 1)
+/\ spinning = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ k = [l |-> FALSE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> None]
+/\ sem = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ committed = (m1 :> None @@ m2 :> None @@ m3 :> None)
+/\ v = ( m1 :>
+      [l |-> FALSE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> None] @@
+  m2 :>
+      [l |-> FALSE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> None] @@
+  m3 :>
+      [l |-> FALSE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> None] )
+/\ pc = (m1 :> "outside" @@ m2 :> "outside" @@ m3 :> "outside")
+
+State 2: <L1(m1) line 41, col 10 to line 47, col 58 of module Mutex>
+/\ atTail = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ next = (m1 :> None @@ m2 :> None @@ m3 :> None)
+/\ antiStarve = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ left = (m1 :> 0 @@ m2 :> 1 @@ m3 :> 1)
+/\ spinning = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ k = [l |-> TRUE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> None]
+/\ sem = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ committed = (m1 :> None @@ m2 :> None @@ m3 :> None)
+/\ v = ( m1 :>
+      [l |-> FALSE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> None] @@
+  m2 :>
+      [l |-> FALSE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> None] @@
+  m3 :>
+      [l |-> FALSE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> None] )
+/\ pc = (m1 :> "inside" @@ m2 :> "outside" @@ m3 :> "outside")
+
+State 3: <L1(m2) line 41, col 10 to line 47, col 58 of module Mutex>
+/\ atTail = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ next = (m1 :> None @@ m2 :> None @@ m3 :> None)
+/\ antiStarve = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ left = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 1)
+/\ spinning = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ k = [l |-> TRUE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> None]
+/\ sem = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ committed = (m1 :> None @@ m2 :> None @@ m3 :> None)
+/\ v = ( m1 :>
+      [l |-> FALSE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> None] @@
+  m2 :>
+      [l |-> TRUE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> None] @@
+  m3 :>
+      [l |-> FALSE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> None] )
+/\ pc = (m1 :> "inside" @@ m2 :> "load" @@ m3 :> "outside")
+
+State 4: <LLoad(m2) line 51, col 13 to line 52, col 88 of module Mutex>
+/\ atTail = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ next = (m1 :> None @@ m2 :> None @@ m3 :> None)
+/\ antiStarve = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ left = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 1)
+/\ spinning = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ k = [l |-> TRUE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> None]
+/\ sem = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ committed = (m1 :> None @@ m2 :> None @@ m3 :> None)
+/\ v = ( m1 :>
+      [l |-> FALSE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> None] @@
+  m2 :>
+      [l |-> TRUE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> None] @@
+  m3 :>
+      [l |-> FALSE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> None] )
+/\ pc = (m1 :> "inside" @@ m2 :> "try" @@ m3 :> "outside")
+
+State 5: <Spin(m2) line 66, col 3 to line 73, col 65 of module Mutex>
+/\ atTail = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ next = (m1 :> None @@ m2 :> None @@ m3 :> None)
+/\ antiStarve = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ left = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 1)
+/\ spinning = (m1 :> FALSE @@ m2 :> TRUE @@ m3 :> FALSE)
+/\ k = [l |-> TRUE, s |-> FALSE, spin |-> TRUE, sl |-> FALSE, head |-> None]
+/\ sem = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ committed = (m1 :> None @@ m2 :> None @@ m3 :> None)
+/\ v = ( m1 :>
+      [l |-> FALSE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> None] @@
+  m2 :> [l |-> TRUE, s |-> FALSE, spin |-> TRUE, sl |-> FALSE, head |-> None] @@
+  m3 :>
+      [l |-> FALSE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> None] )
+/\ pc = (m1 :> "inside" @@ m2 :> "decide" @@ m3 :> "outside")
+
+State 6: <GoSleep(m2) line 77, col 15 to line 79, col 87 of module Mutex>
+/\ atTail = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ next = (m1 :> None @@ m2 :> None @@ m3 :> None)
+/\ antiStarve = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ left = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 1)
+/\ spinning = (m1 :> FALSE @@ m2 :> TRUE @@ m3 :> FALSE)
+/\ k = [l |-> TRUE, s |-> FALSE, spin |-> TRUE, sl |-> FALSE, head |-> None]
+/\ sem = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ committed = (m1 :> None @@ m2 :> None @@ m3 :> None)
+/\ v = ( m1 :>
+      [l |-> FALSE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> None] @@
+  m2 :> [l |-> TRUE, s |-> FALSE, spin |-> TRUE, sl |-> FALSE, head |-> None] @@
+  m3 :>
+      [l |-> FALSE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> None] )
+/\ pc = (m1 :> "inside" @@ m2 :> "push" @@ m3 :> "outside")
+
+State 7: <Push(m2) line 81, col 3 to line 89, col 62 of module Mutex>
+/\ atTail = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ next = (m1 :> None @@ m2 :> None @@ m3 :> None)
+/\ antiStarve = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ left = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 1)
+/\ spinning = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ k = [l |-> TRUE, s |-> TRUE, spin |-> FALSE, sl |-> FALSE, head |-> m2]
+/\ sem = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ committed = (m1 :> None @@ m2 :> None @@ m3 :> None)
+/\ v = ( m1 :>
+      [l |-> FALSE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> None] @@
+  m2 :> [l |-> TRUE, s |-> FALSE, spin |-> TRUE, sl |-> FALSE, head |-> None] @@
+  m3 :>
+      [l |-> FALSE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> None] )
+/\ pc = (m1 :> "inside" @@ m2 :> "asleep" @@ m3 :> "outside")
+
+State 8: <L1(m3) line 41, col 10 to line 47, col 58 of module Mutex>
+/\ atTail = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ next = (m1 :> None @@ m2 :> None @@ m3 :> None)
+/\ antiStarve = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ left = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ spinning = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ k = [l |-> TRUE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> m2]
+/\ sem = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ committed = (m1 :> None @@ m2 :> None @@ m3 :> None)
+/\ v = ( m1 :>
+      [l |-> FALSE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> None] @@
+  m2 :> [l |-> TRUE, s |-> FALSE, spin |-> TRUE, sl |-> FALSE, head |-> None] @@
+  m3 :> [l |-> TRUE, s |-> TRUE, spin |-> FALSE, sl |-> FALSE, head |-> m2] )
+/\ pc = (m1 :> "inside" @@ m2 :> "asleep" @@ m3 :> "load")
+
+State 9: <U1(m1) line 98, col 10 to line 101, col 85 of module Mutex>
+/\ atTail = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ next = (m1 :> None @@ m2 :> None @@ m3 :> None)
+/\ antiStarve = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ left = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ spinning = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ k = [l |-> FALSE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> m2]
+/\ sem = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ committed = (m1 :> None @@ m2 :> None @@ m3 :> None)
+/\ v = ( m1 :>
+      [l |-> FALSE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> None] @@
+  m2 :> [l |-> TRUE, s |-> FALSE, spin |-> TRUE, sl |-> FALSE, head |-> None] @@
+  m3 :> [l |-> TRUE, s |-> TRUE, spin |-> FALSE, sl |-> FALSE, head |-> m2] )
+/\ pc = (m1 :> "outside" @@ m2 :> "asleep" @@ m3 :> "load")
+
+State 10: <LLoad(m3) line 51, col 13 to line 52, col 88 of module Mutex>
+/\ atTail = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ next = (m1 :> None @@ m2 :> None @@ m3 :> None)
+/\ antiStarve = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ left = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ spinning = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ k = [l |-> FALSE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> m2]
+/\ sem = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ committed = (m1 :> None @@ m2 :> None @@ m3 :> None)
+/\ v = ( m1 :>
+      [l |-> FALSE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> None] @@
+  m2 :> [l |-> TRUE, s |-> FALSE, spin |-> TRUE, sl |-> FALSE, head |-> None] @@
+  m3 :> [l |-> FALSE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> m2] )
+/\ pc = (m1 :> "outside" @@ m2 :> "asleep" @@ m3 :> "try")
+
+State 11: <Acquire(m3) line 55, col 3 to line 63, col 78 of module Mutex>
+/\ atTail = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ next = (m1 :> None @@ m2 :> None @@ m3 :> None)
+/\ antiStarve = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ left = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ spinning = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ k = [l |-> TRUE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> m2]
+/\ sem = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ committed = (m1 :> None @@ m2 :> None @@ m3 :> None)
+/\ v = ( m1 :>
+      [l |-> FALSE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> None] @@
+  m2 :> [l |-> TRUE, s |-> FALSE, spin |-> TRUE, sl |-> FALSE, head |-> None] @@
+  m3 :> [l |-> FALSE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> m2] )
+/\ pc = (m1 :> "outside" @@ m2 :> "asleep" @@ m3 :> "inside")
+
+State 12: <U1(m3) line 98, col 10 to line 101, col 85 of module Mutex>
+/\ atTail = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ next = (m1 :> None @@ m2 :> None @@ m3 :> None)
+/\ antiStarve = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ left = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ spinning = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ k = [l |-> FALSE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> m2]
+/\ sem = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ committed = (m1 :> None @@ m2 :> None @@ m3 :> None)
+/\ v = ( m1 :>
+      [l |-> FALSE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> None] @@
+  m2 :> [l |-> TRUE, s |-> FALSE, spin |-> TRUE, sl |-> FALSE, head |-> None] @@
+  m3 :> [l |-> FALSE, s |-> FALSE, spin |-> FALSE, sl |-> FALSE, head |-> m2] )
+/\ pc = (m1 :> "outside" @@ m2 :> "asleep" @@ m3 :> "outside")
+
+4333 states generated, 2686 distinct states found, 804 states left on queue.
+The depth of the complete state graph search is 13.
+Finished in 01s at (2026-12-31 20:39:12)

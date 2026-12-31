@@ -1,0 +1,24 @@
+TLC2 Version 2026.12.31.144741 (rev: 7695719)
+Running breadth-first search Model-Checking with fp 87 and seed -705262745232216829 with 1 worker on 4 cores with 2731MB heap and 64MB offheap memory (Linux 6.18.44-fc-v5796 amd64, Ubuntu 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Starting... (2026-12-31 20:39:20)
+Implied-temporal checking--satisfiability problem has 2 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-31 20:39:21.
+Checking 2 branches of temporal properties for the current state space with 9216 total distinct states at (2026-12-31 20:39:24)
+Finished checking temporal properties in 00s at 2026-12-31 20:39:24
+Progress(22) at 2026-12-31 20:39:24: 9,752 states generated (9,752 s/min), 4,608 distinct states found (4,608 ds/min), 974 states left on queue.
+Checking 2 branches of temporal properties for the current state space with 324766 total distinct states at (2026-12-31 20:40:24)
+Finished checking temporal properties in 04s at 2026-12-31 20:40:29
+Progress(47) at 2026-12-31 20:40:29: 547,191 states generated (537,439 s/min), 162,398 distinct states found (157,790 ds/min), 6,358 states left on queue.
+Progress(68) at 2026-12-31 20:40:40: 651,245 states generated, 184,956 distinct states found, 0 states left on queue.
+Checking 2 branches of temporal properties for the complete state space with 369912 total distinct states at (2026-12-31 20:40:40)
+Finished checking temporal properties in 12s at 2026-12-31 20:40:53
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 4.7E-9
+  based on the actual fingerprints:  val = 3.9E-9
+651245 states generated, 184956 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 68.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 5 and the 95th percentile is 2).
+Finished in 01min 33s at (2026-12-31 20:40:53)

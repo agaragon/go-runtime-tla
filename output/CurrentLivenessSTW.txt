@@ -1,0 +1,31 @@
+TLC2 Version 2026.12.31.144741 (rev: 7695719)
+Running breadth-first search Model-Checking with fp 29 and seed 4882709763570093059 with 1 worker on 4 cores with 2731MB heap and 64MB offheap memory (Linux 6.18.44-fc-v5796 amd64, Ubuntu 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Starting... (2026-12-31 20:44:20)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-31 20:44:20.
+Checking temporal properties for the current state space with 15113 total distinct states at (2026-12-31 20:44:23)
+Finished checking temporal properties in 00s at 2026-12-31 20:44:24
+Progress(21) at 2026-12-31 20:44:24: 39,784 states generated (39,784 s/min), 15,115 distinct states found (15,115 ds/min), 3,733 states left on queue.
+Checking temporal properties for the current state space with 387436 total distinct states at (2026-12-31 20:45:24)
+Finished checking temporal properties in 14s at 2026-12-31 20:45:38
+Progress(39) at 2026-12-31 20:45:38: 1,304,937 states generated (1,265,153 s/min), 387,436 distinct states found (372,321 ds/min), 40,815 states left on queue.
+Checking temporal properties for the current state space with 719583 total distinct states at (2026-12-31 20:46:38)
+Finished checking temporal properties in 29s at 2026-12-31 20:47:07
+Progress(46) at 2026-12-31 20:47:07: 2,548,224 states generated (1,243,287 s/min), 719,586 distinct states found (332,150 ds/min), 47,914 states left on queue.
+Progress(53) at 2026-12-31 20:48:07: 3,807,783 states generated (1,259,559 s/min), 1,043,794 distinct states found (324,208 ds/min), 49,191 states left on queue.
+Checking temporal properties for the current state space with 1340402 total distinct states at (2026-12-31 20:49:07)
+Finished checking temporal properties in 01min 14s at 2026-12-31 20:50:21
+Progress(60) at 2026-12-31 20:50:21: 5,034,803 states generated (1,227,020 s/min), 1,340,416 distinct states found (296,622 ds/min), 31,808 states left on queue.
+Progress(92) at 2026-12-31 20:51:04: 5,779,949 states generated, 1,498,002 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 1498002 total distinct states at (2026-12-31 20:51:04)
+Finished checking temporal properties in 01min 11s at 2026-12-31 20:52:15
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 3.5E-7
+  based on the actual fingerprints:  val = 7.8E-8
+5779949 states generated, 1498002 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 92.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 6 and the 95th percentile is 3).
+Finished in 07min 55s at (2026-12-31 20:52:15)

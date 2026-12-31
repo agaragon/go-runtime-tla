@@ -1,0 +1,570 @@
+TLC2 Version 2026.12.31.144741 (rev: 7695719)
+Running breadth-first search Model-Checking with fp 5 and seed -3692398912730047765 with 1 worker on 4 cores with 2731MB heap and 64MB offheap memory (Linux 6.18.44-fc-v5796 amd64, Ubuntu 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Starting... (2026-12-31 20:55:55)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-31 20:55:55.
+Progress(26) at 2026-12-31 20:55:58: 24,929 states generated (24,929 s/min), 10,010 distinct states found (10,010 ds/min), 1,512 states left on queue.
+Progress(68) at 2026-12-31 20:56:25: 509,941 states generated, 144,372 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 144372 total distinct states at (2026-12-31 20:56:25)
+Error: Temporal property STWFinishes was violated.
+
+Error: The following behavior constitutes a counter-example:
+
+State 1: <Initial predicate>
+/\ gst = (m1 :> "runnable" @@ m2 :> "runnable")
+/\ yv = None
+/\ yx = None
+/\ mp = (m1 :> None @@ m2 :> None)
+/\ mv = (m1 :> None @@ m2 :> None)
+/\ mx = (m1 :> None @@ m2 :> None)
+/\ ran = (p1 :> 0)
+/\ spnote = FALSE
+/\ stopnote = FALSE
+/\ cwait = FALSE
+/\ oldp = (m1 :> None @@ m2 :> None)
+/\ cv = None
+/\ cx = None
+/\ spwait = 0
+/\ pm = (p1 :> None)
+/\ stopwait = 0
+/\ lock = None
+/\ gcwaiting = FALSE
+/\ preempt = (m1 :> FALSE @@ m2 :> FALSE)
+/\ scan = (m1 :> None @@ m2 :> None)
+/\ cpc = "c0"
+/\ pidle = {p1}
+/\ todo = {}
+/\ mpc = (m1 :> "parked" @@ m2 :> "parked")
+/\ pstat = (p1 :> "idle")
+/\ spf = (p1 :> 0)
+/\ ypc = "y0"
+
+State 2: <CStart line 331, col 44 to line 331, col 74 of module Scheduler>
+/\ gst = (m1 :> "runnable" @@ m2 :> "runnable")
+/\ yv = None
+/\ yx = None
+/\ mp = (m1 :> None @@ m2 :> None)
+/\ mv = (m1 :> None @@ m2 :> None)
+/\ mx = (m1 :> None @@ m2 :> None)
+/\ ran = (p1 :> 0)
+/\ spnote = FALSE
+/\ stopnote = FALSE
+/\ cwait = FALSE
+/\ oldp = (m1 :> None @@ m2 :> None)
+/\ cv = None
+/\ cx = None
+/\ spwait = 1
+/\ pm = (p1 :> None)
+/\ stopwait = 0
+/\ lock = "coord"
+/\ gcwaiting = FALSE
+/\ preempt = (m1 :> FALSE @@ m2 :> FALSE)
+/\ scan = (m1 :> None @@ m2 :> None)
+/\ cpc = "f2"
+/\ pidle = {p1}
+/\ todo = {p1}
+/\ mpc = (m1 :> "parked" @@ m2 :> "parked")
+/\ pstat = (p1 :> "idle")
+/\ spf = (p1 :> 0)
+/\ ypc = "y0"
+
+State 3: <F2 line 304, col 7 to line 305, col 77 of module Scheduler>
+/\ gst = (m1 :> "runnable" @@ m2 :> "runnable")
+/\ yv = None
+/\ yx = None
+/\ mp = (m1 :> None @@ m2 :> None)
+/\ mv = (m1 :> None @@ m2 :> None)
+/\ mx = (m1 :> None @@ m2 :> None)
+/\ ran = (p1 :> 0)
+/\ spnote = FALSE
+/\ stopnote = FALSE
+/\ cwait = FALSE
+/\ oldp = (m1 :> None @@ m2 :> None)
+/\ cv = None
+/\ cx = None
+/\ spwait = 1
+/\ pm = (p1 :> None)
+/\ stopwait = 0
+/\ lock = "coord"
+/\ gcwaiting = FALSE
+/\ preempt = (m1 :> FALSE @@ m2 :> FALSE)
+/\ scan = (m1 :> None @@ m2 :> None)
+/\ cpc = "f2"
+/\ pidle = {p1}
+/\ todo = {}
+/\ mpc = (m1 :> "parked" @@ m2 :> "parked")
+/\ pstat = (p1 :> "idle")
+/\ spf = (p1 :> 1)
+/\ ypc = "y0"
+
+State 4: <F3 line 306, col 7 to line 314, col 95 of module Scheduler>
+/\ gst = (m1 :> "runnable" @@ m2 :> "runnable")
+/\ yv = None
+/\ yx = None
+/\ mp = (m1 :> None @@ m2 :> None)
+/\ mv = (m1 :> None @@ m2 :> None)
+/\ mx = (m1 :> None @@ m2 :> None)
+/\ ran = (p1 :> 1)
+/\ spnote = FALSE
+/\ stopnote = FALSE
+/\ cwait = FALSE
+/\ oldp = (m1 :> None @@ m2 :> None)
+/\ cv = None
+/\ cx = None
+/\ spwait = 0
+/\ pm = (p1 :> None)
+/\ stopwait = 0
+/\ lock = None
+/\ gcwaiting = FALSE
+/\ preempt = (m1 :> FALSE @@ m2 :> FALSE)
+/\ scan = (m1 :> None @@ m2 :> None)
+/\ cpc = "f9"
+/\ pidle = {p1}
+/\ todo = {p1}
+/\ mpc = (m1 :> "parked" @@ m2 :> "parked")
+/\ pstat = (p1 :> "idle")
+/\ spf = (p1 :> 0)
+/\ ypc = "y0"
+
+State 5: <MWakes(m2) line 104, col 14 to line 108, col 95 of module Scheduler>
+/\ gst = (m1 :> "runnable" @@ m2 :> "runnable")
+/\ yv = None
+/\ yx = None
+/\ mp = (m1 :> None @@ m2 :> None)
+/\ mv = (m1 :> None @@ m2 :> None)
+/\ mx = (m1 :> None @@ m2 :> p1)
+/\ ran = (p1 :> 1)
+/\ spnote = FALSE
+/\ stopnote = FALSE
+/\ cwait = FALSE
+/\ oldp = (m1 :> None @@ m2 :> None)
+/\ cv = None
+/\ cx = None
+/\ spwait = 0
+/\ pm = (p1 :> None)
+/\ stopwait = 0
+/\ lock = None
+/\ gcwaiting = FALSE
+/\ preempt = (m1 :> FALSE @@ m2 :> FALSE)
+/\ scan = (m1 :> None @@ m2 :> None)
+/\ cpc = "f9"
+/\ pidle = {}
+/\ todo = {p1}
+/\ mpc = (m1 :> "parked" @@ m2 :> "wk")
+/\ pstat = (p1 :> "idle")
+/\ spf = (p1 :> 0)
+/\ ypc = "y0"
+
+State 6: <MAcquire(m2) line 128, col 16 to line 135, col 89 of module Scheduler>
+/\ gst = (m1 :> "runnable" @@ m2 :> "runnable")
+/\ yv = None
+/\ yx = None
+/\ mp = (m1 :> None @@ m2 :> p1)
+/\ mv = (m1 :> None @@ m2 :> None)
+/\ mx = (m1 :> None @@ m2 :> None)
+/\ ran = (p1 :> 1)
+/\ spnote = FALSE
+/\ stopnote = FALSE
+/\ cwait = FALSE
+/\ oldp = (m1 :> None @@ m2 :> None)
+/\ cv = None
+/\ cx = None
+/\ spwait = 0
+/\ pm = (p1 :> m2)
+/\ stopwait = 0
+/\ lock = None
+/\ gcwaiting = FALSE
+/\ preempt = (m1 :> FALSE @@ m2 :> FALSE)
+/\ scan = (m1 :> None @@ m2 :> None)
+/\ cpc = "f9"
+/\ pidle = {}
+/\ todo = {p1}
+/\ mpc = (m1 :> "parked" @@ m2 :> "sched")
+/\ pstat = (p1 :> "running")
+/\ spf = (p1 :> 0)
+/\ ypc = "y0"
+
+State 7: <MSched(m2) line 145, col 14 to line 148, col 96 of module Scheduler>
+/\ gst = (m1 :> "runnable" @@ m2 :> "runnable")
+/\ yv = None
+/\ yx = None
+/\ mp = (m1 :> None @@ m2 :> p1)
+/\ mv = (m1 :> None @@ m2 :> None)
+/\ mx = (m1 :> None @@ m2 :> None)
+/\ ran = (p1 :> 1)
+/\ spnote = FALSE
+/\ stopnote = FALSE
+/\ cwait = FALSE
+/\ oldp = (m1 :> None @@ m2 :> None)
+/\ cv = None
+/\ cx = None
+/\ spwait = 0
+/\ pm = (p1 :> m2)
+/\ stopwait = 0
+/\ lock = None
+/\ gcwaiting = FALSE
+/\ preempt = (m1 :> FALSE @@ m2 :> FALSE)
+/\ scan = (m1 :> None @@ m2 :> None)
+/\ cpc = "f9"
+/\ pidle = {}
+/\ todo = {p1}
+/\ mpc = (m1 :> "parked" @@ m2 :> "sched2")
+/\ pstat = (p1 :> "running")
+/\ spf = (p1 :> 0)
+/\ ypc = "y0"
+
+State 8: <F9 line 325, col 7 to line 326, col 46 of module Scheduler>
+/\ gst = (m1 :> "runnable" @@ m2 :> "runnable")
+/\ yv = None
+/\ yx = None
+/\ mp = (m1 :> None @@ m2 :> p1)
+/\ mv = (m1 :> None @@ m2 :> None)
+/\ mx = (m1 :> None @@ m2 :> None)
+/\ ran = (p1 :> 1)
+/\ spnote = FALSE
+/\ stopnote = FALSE
+/\ cwait = FALSE
+/\ oldp = (m1 :> None @@ m2 :> None)
+/\ cv = None
+/\ cx = None
+/\ spwait = 0
+/\ pm = (p1 :> m2)
+/\ stopwait = 0
+/\ lock = None
+/\ gcwaiting = FALSE
+/\ preempt = (m1 :> FALSE @@ m2 :> FALSE)
+/\ scan = (m1 :> None @@ m2 :> None)
+/\ cpc = "c0"
+/\ pidle = {}
+/\ todo = {}
+/\ mpc = (m1 :> "parked" @@ m2 :> "sched2")
+/\ pstat = (p1 :> "running")
+/\ spf = (p1 :> 0)
+/\ ypc = "y0"
+
+State 9: <CStart line 331, col 12 to line 331, col 37 of module Scheduler>
+/\ gst = (m1 :> "runnable" @@ m2 :> "runnable")
+/\ yv = None
+/\ yx = None
+/\ mp = (m1 :> None @@ m2 :> p1)
+/\ mv = (m1 :> None @@ m2 :> None)
+/\ mx = (m1 :> None @@ m2 :> None)
+/\ ran = (p1 :> 1)
+/\ spnote = FALSE
+/\ stopnote = FALSE
+/\ cwait = FALSE
+/\ oldp = (m1 :> None @@ m2 :> None)
+/\ cv = None
+/\ cx = None
+/\ spwait = 0
+/\ pm = (p1 :> m2)
+/\ stopwait = 1
+/\ lock = "coord"
+/\ gcwaiting = FALSE
+/\ preempt = (m1 :> FALSE @@ m2 :> FALSE)
+/\ scan = (m1 :> None @@ m2 :> None)
+/\ cpc = "s1"
+/\ pidle = {}
+/\ todo = {}
+/\ mpc = (m1 :> "parked" @@ m2 :> "sched2")
+/\ pstat = (p1 :> "running")
+/\ spf = (p1 :> 0)
+/\ ypc = "y0"
+
+State 10: <MExec(m2) line 159, col 13 to line 162, col 67 of module Scheduler>
+/\ gst = (m1 :> "runnable" @@ m2 :> "running")
+/\ yv = None
+/\ yx = None
+/\ mp = (m1 :> None @@ m2 :> p1)
+/\ mv = (m1 :> None @@ m2 :> None)
+/\ mx = (m1 :> None @@ m2 :> None)
+/\ ran = (p1 :> 1)
+/\ spnote = FALSE
+/\ stopnote = FALSE
+/\ cwait = FALSE
+/\ oldp = (m1 :> None @@ m2 :> None)
+/\ cv = None
+/\ cx = None
+/\ spwait = 0
+/\ pm = (p1 :> m2)
+/\ stopwait = 1
+/\ lock = "coord"
+/\ gcwaiting = FALSE
+/\ preempt = (m1 :> FALSE @@ m2 :> FALSE)
+/\ scan = (m1 :> None @@ m2 :> None)
+/\ cpc = "s1"
+/\ pidle = {}
+/\ todo = {}
+/\ mpc = (m1 :> "parked" @@ m2 :> "exec2")
+/\ pstat = (p1 :> "running")
+/\ spf = (p1 :> 0)
+/\ ypc = "y0"
+
+State 11: <MExec2(m2) line 151, col 14 to line 152, col 96 of module Scheduler>
+/\ gst = (m1 :> "runnable" @@ m2 :> "running")
+/\ yv = None
+/\ yx = None
+/\ mp = (m1 :> None @@ m2 :> p1)
+/\ mv = (m1 :> None @@ m2 :> None)
+/\ mx = (m1 :> None @@ m2 :> None)
+/\ ran = (p1 :> 1)
+/\ spnote = FALSE
+/\ stopnote = FALSE
+/\ cwait = FALSE
+/\ oldp = (m1 :> None @@ m2 :> None)
+/\ cv = None
+/\ cx = None
+/\ spwait = 0
+/\ pm = (p1 :> m2)
+/\ stopwait = 1
+/\ lock = "coord"
+/\ gcwaiting = FALSE
+/\ preempt = (m1 :> FALSE @@ m2 :> FALSE)
+/\ scan = (m1 :> None @@ m2 :> None)
+/\ cpc = "s1"
+/\ pidle = {}
+/\ todo = {}
+/\ mpc = (m1 :> "parked" @@ m2 :> "user")
+/\ pstat = (p1 :> "running")
+/\ spf = (p1 :> 0)
+/\ ypc = "y0"
+
+State 12: <MSyscall(m2) line 97, col 16 to line 98, col 84 of module Scheduler>
+/\ gst = (m1 :> "runnable" @@ m2 :> "running")
+/\ yv = None
+/\ yx = None
+/\ mp = (m1 :> None @@ m2 :> p1)
+/\ mv = (m1 :> None @@ m2 :> None)
+/\ mx = (m1 :> None @@ m2 :> None)
+/\ ran = (p1 :> 1)
+/\ spnote = FALSE
+/\ stopnote = FALSE
+/\ cwait = FALSE
+/\ oldp = (m1 :> None @@ m2 :> None)
+/\ cv = None
+/\ cx = None
+/\ spwait = 0
+/\ pm = (p1 :> m2)
+/\ stopwait = 1
+/\ lock = "coord"
+/\ gcwaiting = FALSE
+/\ preempt = (m1 :> FALSE @@ m2 :> FALSE)
+/\ scan = (m1 :> None @@ m2 :> None)
+/\ cpc = "s1"
+/\ pidle = {}
+/\ todo = {}
+/\ mpc = (m1 :> "parked" @@ m2 :> "ent1")
+/\ pstat = (p1 :> "running")
+/\ spf = (p1 :> 0)
+/\ ypc = "y0"
+
+State 13: <MEnterFn(m2) line 149, col 16 to line 150, col 98 of module Scheduler>
+/\ gst = (m1 :> "runnable" @@ m2 :> "running")
+/\ yv = None
+/\ yx = None
+/\ mp = (m1 :> None @@ m2 :> p1)
+/\ mv = (m1 :> None @@ m2 :> None)
+/\ mx = (m1 :> None @@ m2 :> None)
+/\ ran = (p1 :> 1)
+/\ spnote = FALSE
+/\ stopnote = FALSE
+/\ cwait = FALSE
+/\ oldp = (m1 :> None @@ m2 :> None)
+/\ cv = None
+/\ cx = None
+/\ spwait = 0
+/\ pm = (p1 :> m2)
+/\ stopwait = 1
+/\ lock = "coord"
+/\ gcwaiting = FALSE
+/\ preempt = (m1 :> FALSE @@ m2 :> FALSE)
+/\ scan = (m1 :> None @@ m2 :> None)
+/\ cpc = "s1"
+/\ pidle = {}
+/\ todo = {}
+/\ mpc = (m1 :> "parked" @@ m2 :> "ent2")
+/\ pstat = (p1 :> "running")
+/\ spf = (p1 :> 0)
+/\ ypc = "y0"
+
+State 14: <MEnt2(m2) line 177, col 13 to line 180, col 75 of module Scheduler>
+/\ gst = (m1 :> "runnable" @@ m2 :> "running")
+/\ yv = None
+/\ yx = None
+/\ mp = (m1 :> None @@ m2 :> p1)
+/\ mv = (m1 :> None @@ m2 :> None)
+/\ mx = (m1 :> None @@ m2 :> None)
+/\ ran = (p1 :> 1)
+/\ spnote = FALSE
+/\ stopnote = FALSE
+/\ cwait = FALSE
+/\ oldp = (m1 :> None @@ m2 :> p1)
+/\ cv = None
+/\ cx = None
+/\ spwait = 0
+/\ pm = (p1 :> m2)
+/\ stopwait = 1
+/\ lock = "coord"
+/\ gcwaiting = FALSE
+/\ preempt = (m1 :> FALSE @@ m2 :> FALSE)
+/\ scan = (m1 :> None @@ m2 :> None)
+/\ cpc = "s1"
+/\ pidle = {}
+/\ todo = {}
+/\ mpc = (m1 :> "parked" @@ m2 :> "ent3")
+/\ pstat = (p1 :> "running")
+/\ spf = (p1 :> 0)
+/\ ypc = "y0"
+
+State 15: <S1b line 240, col 8 to line 241, col 92 of module Scheduler>
+/\ gst = (m1 :> "runnable" @@ m2 :> "running")
+/\ yv = None
+/\ yx = None
+/\ mp = (m1 :> None @@ m2 :> p1)
+/\ mv = (m1 :> None @@ m2 :> None)
+/\ mx = (m1 :> None @@ m2 :> None)
+/\ ran = (p1 :> 1)
+/\ spnote = FALSE
+/\ stopnote = FALSE
+/\ cwait = FALSE
+/\ oldp = (m1 :> None @@ m2 :> p1)
+/\ cv = None
+/\ cx = None
+/\ spwait = 0
+/\ pm = (p1 :> m2)
+/\ stopwait = 1
+/\ lock = "coord"
+/\ gcwaiting = TRUE
+/\ preempt = (m1 :> FALSE @@ m2 :> FALSE)
+/\ scan = (m1 :> None @@ m2 :> None)
+/\ cpc = "s2"
+/\ pidle = {}
+/\ todo = {p1}
+/\ mpc = (m1 :> "parked" @@ m2 :> "ent3")
+/\ pstat = (p1 :> "running")
+/\ spf = (p1 :> 0)
+/\ ypc = "y0"
+
+State 16: <CRead("s2") line 247, col 13 to line 252, col 51 of module Scheduler>
+/\ gst = (m1 :> "runnable" @@ m2 :> "running")
+/\ yv = None
+/\ yx = None
+/\ mp = (m1 :> None @@ m2 :> p1)
+/\ mv = (m1 :> None @@ m2 :> None)
+/\ mx = (m1 :> None @@ m2 :> None)
+/\ ran = (p1 :> 1)
+/\ spnote = FALSE
+/\ stopnote = FALSE
+/\ cwait = FALSE
+/\ oldp = (m1 :> None @@ m2 :> p1)
+/\ cv = None
+/\ cx = None
+/\ spwait = 0
+/\ pm = (p1 :> m2)
+/\ stopwait = 1
+/\ lock = "coord"
+/\ gcwaiting = TRUE
+/\ preempt = (m1 :> FALSE @@ m2 :> FALSE)
+/\ scan = (m1 :> None @@ m2 :> None)
+/\ cpc = "s2"
+/\ pidle = {}
+/\ todo = {}
+/\ mpc = (m1 :> "parked" @@ m2 :> "ent3")
+/\ pstat = (p1 :> "running")
+/\ spf = (p1 :> 0)
+/\ ypc = "y0"
+
+State 17: <MEnt3(m2) line 186, col 13 to line 188, col 76 of module Scheduler>
+/\ gst = (m1 :> "runnable" @@ m2 :> "syscall")
+/\ yv = None
+/\ yx = None
+/\ mp = (m1 :> None @@ m2 :> p1)
+/\ mv = (m1 :> None @@ m2 :> None)
+/\ mx = (m1 :> None @@ m2 :> None)
+/\ ran = (p1 :> 1)
+/\ spnote = FALSE
+/\ stopnote = FALSE
+/\ cwait = FALSE
+/\ oldp = (m1 :> None @@ m2 :> p1)
+/\ cv = None
+/\ cx = None
+/\ spwait = 0
+/\ pm = (p1 :> m2)
+/\ stopwait = 1
+/\ lock = "coord"
+/\ gcwaiting = TRUE
+/\ preempt = (m1 :> FALSE @@ m2 :> FALSE)
+/\ scan = (m1 :> None @@ m2 :> None)
+/\ cpc = "s2"
+/\ pidle = {}
+/\ todo = {}
+/\ mpc = (m1 :> "parked" @@ m2 :> "sys")
+/\ pstat = (p1 :> "running")
+/\ spf = (p1 :> 0)
+/\ ypc = "y0"
+
+State 18: <S3 line 278, col 7 to line 283, col 95 of module Scheduler>
+/\ gst = (m1 :> "runnable" @@ m2 :> "syscall")
+/\ yv = None
+/\ yx = None
+/\ mp = (m1 :> None @@ m2 :> p1)
+/\ mv = (m1 :> None @@ m2 :> None)
+/\ mx = (m1 :> None @@ m2 :> None)
+/\ ran = (p1 :> 1)
+/\ spnote = FALSE
+/\ stopnote = FALSE
+/\ cwait = TRUE
+/\ oldp = (m1 :> None @@ m2 :> p1)
+/\ cv = None
+/\ cx = None
+/\ spwait = 0
+/\ pm = (p1 :> m2)
+/\ stopwait = 1
+/\ lock = None
+/\ gcwaiting = TRUE
+/\ preempt = (m1 :> FALSE @@ m2 :> FALSE)
+/\ scan = (m1 :> None @@ m2 :> None)
+/\ cpc = "s4"
+/\ pidle = {}
+/\ todo = {}
+/\ mpc = (m1 :> "parked" @@ m2 :> "sys")
+/\ pstat = (p1 :> "running")
+/\ spf = (p1 :> 0)
+/\ ypc = "y0"
+
+State 19: <S4 line 284, col 7 to line 287, col 82 of module Scheduler>
+/\ gst = (m1 :> "runnable" @@ m2 :> "syscall")
+/\ yv = None
+/\ yx = None
+/\ mp = (m1 :> None @@ m2 :> p1)
+/\ mv = (m1 :> None @@ m2 :> None)
+/\ mx = (m1 :> None @@ m2 :> None)
+/\ ran = (p1 :> 1)
+/\ spnote = FALSE
+/\ stopnote = FALSE
+/\ cwait = TRUE
+/\ oldp = (m1 :> None @@ m2 :> p1)
+/\ cv = None
+/\ cx = None
+/\ spwait = 0
+/\ pm = (p1 :> m2)
+/\ stopwait = 1
+/\ lock = None
+/\ gcwaiting = TRUE
+/\ preempt = (m1 :> FALSE @@ m2 :> FALSE)
+/\ scan = (m1 :> None @@ m2 :> None)
+/\ cpc = "s6"
+/\ pidle = {}
+/\ todo = {}
+/\ mpc = (m1 :> "parked" @@ m2 :> "sys")
+/\ pstat = (p1 :> "running")
+/\ spf = (p1 :> 0)
+/\ ypc = "y0"
+
+Back to state 18: <S6 line 290, col 7 to line 294, col 98 of module Scheduler>
+
+Finished checking temporal properties in 00s at 2026-12-31 20:56:25
+509941 states generated, 144372 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 68.
+Finished in 30s at (2026-12-31 20:56:25)

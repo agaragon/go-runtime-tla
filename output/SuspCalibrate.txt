@@ -1,0 +1,227 @@
+TLC2 Version 2026.12.31.144741 (rev: 7695719)
+Running breadth-first search Model-Checking with fp 126 and seed -4461530541281094551 with 1 worker on 4 cores with 2731MB heap and 64MB offheap memory (Linux 6.18.44-fc-v5796 amd64, Ubuntu 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Starting... (2026-12-31 20:56:26)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 2 distinct states generated at 2026-12-31 20:56:26.
+Progress(52) at 2026-12-31 20:56:28: 36,914 states generated, 14,156 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 14156 total distinct states at (2026-12-31 20:56:28)
+Error: Temporal property AlwaysSuspends was violated.
+
+Error: The following behavior constitutes a counter-example:
+
+State 1: <Initial predicate>
+/\ pending = (m1 :> FALSE @@ m2 :> FALSE)
+/\ gstatus = "running"
+/\ gen = (m1 :> 0 @@ m2 :> 0)
+/\ request = FALSE
+/\ gm = m1
+/\ asyncM = None
+/\ moves = 0
+/\ signalM = None
+/\ asyncGen = 0
+/\ pc = "look"
+/\ gscan = FALSE
+/\ stopped = FALSE
+/\ deadline = "zero"
+
+State 2: <Leave line 76, col 10 to line 78, col 57 of module SuspendG>
+/\ pending = (m1 :> FALSE @@ m2 :> FALSE)
+/\ gstatus = "runnable"
+/\ gen = (m1 :> 0 @@ m2 :> 0)
+/\ request = FALSE
+/\ gm = m1
+/\ asyncM = None
+/\ moves = 1
+/\ signalM = None
+/\ asyncGen = 0
+/\ pc = "look"
+/\ gscan = FALSE
+/\ stopped = FALSE
+/\ deadline = "zero"
+
+State 3: <Return(m2) line 79, col 14 to line 80, col 75 of module SuspendG>
+/\ pending = (m1 :> FALSE @@ m2 :> FALSE)
+/\ gstatus = "running"
+/\ gen = (m1 :> 0 @@ m2 :> 0)
+/\ request = FALSE
+/\ gm = m2
+/\ asyncM = None
+/\ moves = 1
+/\ signalM = None
+/\ asyncGen = 0
+/\ pc = "look"
+/\ gscan = FALSE
+/\ stopped = FALSE
+/\ deadline = "zero"
+
+State 4: <Leave line 76, col 10 to line 78, col 57 of module SuspendG>
+/\ pending = (m1 :> FALSE @@ m2 :> FALSE)
+/\ gstatus = "runnable"
+/\ gen = (m1 :> 0 @@ m2 :> 0)
+/\ request = FALSE
+/\ gm = m2
+/\ asyncM = None
+/\ moves = 2
+/\ signalM = None
+/\ asyncGen = 0
+/\ pc = "look"
+/\ gscan = FALSE
+/\ stopped = FALSE
+/\ deadline = "zero"
+
+State 5: <Return(m1) line 79, col 14 to line 80, col 75 of module SuspendG>
+/\ pending = (m1 :> FALSE @@ m2 :> FALSE)
+/\ gstatus = "running"
+/\ gen = (m1 :> 0 @@ m2 :> 0)
+/\ request = FALSE
+/\ gm = m1
+/\ asyncM = None
+/\ moves = 2
+/\ signalM = None
+/\ asyncGen = 0
+/\ pc = "look"
+/\ gscan = FALSE
+/\ stopped = FALSE
+/\ deadline = "zero"
+
+State 6: <Look line 39, col 3 to line 46, col 92 of module SuspendG>
+/\ pending = (m1 :> FALSE @@ m2 :> FALSE)
+/\ gstatus = "running"
+/\ gen = (m1 :> 0 @@ m2 :> 0)
+/\ request = FALSE
+/\ gm = m1
+/\ asyncM = None
+/\ moves = 2
+/\ signalM = None
+/\ asyncGen = 0
+/\ pc = "request"
+/\ gscan = TRUE
+/\ stopped = FALSE
+/\ deadline = "zero"
+
+State 7: <Request line 48, col 3 to line 59, col 65 of module SuspendG>
+/\ pending = (m1 :> FALSE @@ m2 :> FALSE)
+/\ gstatus = "running"
+/\ gen = (m1 :> 0 @@ m2 :> 0)
+/\ request = TRUE
+/\ gm = m1
+/\ asyncM = m1
+/\ moves = 2
+/\ signalM = m1
+/\ asyncGen = 0
+/\ pc = "signal"
+/\ gscan = FALSE
+/\ stopped = FALSE
+/\ deadline = "zero"
+
+State 8: <Signal line 61, col 11 to line 63, col 65 of module SuspendG>
+/\ pending = (m1 :> TRUE @@ m2 :> FALSE)
+/\ gstatus = "running"
+/\ gen = (m1 :> 0 @@ m2 :> 0)
+/\ request = TRUE
+/\ gm = m1
+/\ asyncM = m1
+/\ moves = 2
+/\ signalM = None
+/\ asyncGen = 0
+/\ pc = "look"
+/\ gscan = FALSE
+/\ stopped = FALSE
+/\ deadline = "waiting"
+
+State 9: <Leave line 76, col 10 to line 78, col 57 of module SuspendG>
+/\ pending = (m1 :> TRUE @@ m2 :> FALSE)
+/\ gstatus = "runnable"
+/\ gen = (m1 :> 0 @@ m2 :> 0)
+/\ request = TRUE
+/\ gm = m1
+/\ asyncM = m1
+/\ moves = 3
+/\ signalM = None
+/\ asyncGen = 0
+/\ pc = "look"
+/\ gscan = FALSE
+/\ stopped = FALSE
+/\ deadline = "waiting"
+
+State 10: <Handle(m1,FALSE) line 70, col 3 to line 73, col 48 of module SuspendG>
+/\ pending = (m1 :> FALSE @@ m2 :> FALSE)
+/\ gstatus = "runnable"
+/\ gen = (m1 :> 1 @@ m2 :> 0)
+/\ request = TRUE
+/\ gm = m1
+/\ asyncM = m1
+/\ moves = 3
+/\ signalM = None
+/\ asyncGen = 0
+/\ pc = "look"
+/\ gscan = FALSE
+/\ stopped = FALSE
+/\ deadline = "waiting"
+
+State 11: <Return(m2) line 79, col 14 to line 80, col 75 of module SuspendG>
+/\ pending = (m1 :> FALSE @@ m2 :> FALSE)
+/\ gstatus = "running"
+/\ gen = (m1 :> 1 @@ m2 :> 0)
+/\ request = FALSE
+/\ gm = m2
+/\ asyncM = m1
+/\ moves = 3
+/\ signalM = None
+/\ asyncGen = 0
+/\ pc = "look"
+/\ gscan = FALSE
+/\ stopped = FALSE
+/\ deadline = "waiting"
+
+State 12: <Look line 39, col 3 to line 46, col 92 of module SuspendG>
+/\ pending = (m1 :> FALSE @@ m2 :> FALSE)
+/\ gstatus = "running"
+/\ gen = (m1 :> 1 @@ m2 :> 0)
+/\ request = FALSE
+/\ gm = m2
+/\ asyncM = m1
+/\ moves = 3
+/\ signalM = None
+/\ asyncGen = 0
+/\ pc = "request"
+/\ gscan = TRUE
+/\ stopped = FALSE
+/\ deadline = "waiting"
+
+State 13: <Request line 48, col 3 to line 59, col 65 of module SuspendG>
+/\ pending = (m1 :> FALSE @@ m2 :> FALSE)
+/\ gstatus = "running"
+/\ gen = (m1 :> 1 @@ m2 :> 0)
+/\ request = TRUE
+/\ gm = m2
+/\ asyncM = m2
+/\ moves = 3
+/\ signalM = None
+/\ asyncGen = 0
+/\ pc = "look"
+/\ gscan = FALSE
+/\ stopped = FALSE
+/\ deadline = "waiting"
+
+State 14: <Expire line 64, col 11 to line 65, col 82 of module SuspendG>
+/\ pending = (m1 :> FALSE @@ m2 :> FALSE)
+/\ gstatus = "running"
+/\ gen = (m1 :> 1 @@ m2 :> 0)
+/\ request = TRUE
+/\ gm = m2
+/\ asyncM = m2
+/\ moves = 3
+/\ signalM = None
+/\ asyncGen = 0
+/\ pc = "look"
+/\ gscan = FALSE
+/\ stopped = FALSE
+/\ deadline = "zero"
+
+State 15: Stuttering
+Finished checking temporal properties in 00s at 2026-12-31 20:56:28
+36914 states generated, 14156 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 52.
+Finished in 02s at (2026-12-31 20:56:28)

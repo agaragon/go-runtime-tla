@@ -1,0 +1,381 @@
+TLC2 Version 2026.12.31.144741 (rev: 7695719)
+Running breadth-first search Model-Checking with fp 54 and seed -1541100073068161236 with 1 worker on 4 cores with 2731MB heap and 64MB offheap memory (Linux 6.18.44-fc-v5796 amd64, Ubuntu 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Starting... (2026-12-31 20:52:16)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Finished computing initial states: 8 distinct states generated at 2026-12-31 20:52:16.
+Progress(15) at 2026-12-31 20:52:19: 17,245 states generated (17,245 s/min), 7,728 distinct states found (7,728 ds/min), 1,994 states left on queue.
+Progress(41) at 2026-12-31 20:53:19: 1,473,674 states generated (1,456,429 s/min), 582,488 distinct states found (574,760 ds/min), 34,248 states left on queue.
+Progress(74) at 2026-12-31 20:53:58: 2,352,871 states generated, 877,014 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 877014 total distinct states at (2026-12-31 20:53:58)
+Error: Temporal property TimerNotForgotten was violated.
+
+Error: The following behavior constitutes a counter-example:
+
+State 1: <Initial predicate>
+/\ lastpoll = TRUE
+/\ nms = 0
+/\ ran = FALSE
+/\ needspin = FALSE
+/\ sig = FALSE
+/\ pc = (m1 :> "running" @@ m2 :> "running" @@ m3 :> "parked")
+/\ pu = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ pollU = 0
+/\ ev = 0
+/\ peek = "e0"
+/\ buf = None
+/\ expired = FALSE
+/\ spinning = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ created = FALSE
+/\ timer = (p1 :> 0 @@ p2 :> 0)
+/\ owner = (p1 :> m1 @@ p2 :> m2)
+
+State 2: <Yield(m2) line 91, col 13 to line 92, col 73 of module Netpoll>
+/\ lastpoll = TRUE
+/\ nms = 0
+/\ ran = FALSE
+/\ needspin = FALSE
+/\ sig = FALSE
+/\ pc = (m1 :> "running" @@ m2 :> "f0" @@ m3 :> "parked")
+/\ pu = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ pollU = 0
+/\ ev = 0
+/\ peek = "e0"
+/\ buf = None
+/\ expired = FALSE
+/\ spinning = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ created = FALSE
+/\ timer = (p1 :> 0 @@ p2 :> 0)
+/\ owner = (p1 :> m1 @@ p2 :> m2)
+
+State 3: <Create(m1) line 55, col 14 to line 59, col 76 of module Netpoll>
+/\ lastpoll = TRUE
+/\ nms = 0
+/\ ran = FALSE
+/\ needspin = FALSE
+/\ sig = FALSE
+/\ pc = (m1 :> "n0" @@ m2 :> "f0" @@ m3 :> "parked")
+/\ pu = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ pollU = 0
+/\ ev = 0
+/\ peek = "e0"
+/\ buf = p1
+/\ expired = FALSE
+/\ spinning = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ created = TRUE
+/\ timer = (p1 :> 0 @@ p2 :> 0)
+/\ owner = (p1 :> m1 @@ p2 :> m2)
+
+State 4: <Time line 178, col 9 to line 179, col 87 of module Netpoll>
+/\ lastpoll = TRUE
+/\ nms = 0
+/\ ran = FALSE
+/\ needspin = FALSE
+/\ sig = FALSE
+/\ pc = (m1 :> "n0" @@ m2 :> "f0" @@ m3 :> "parked")
+/\ pu = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ pollU = 0
+/\ ev = 0
+/\ peek = "e0"
+/\ buf = p1
+/\ expired = TRUE
+/\ spinning = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ created = TRUE
+/\ timer = (p1 :> 0 @@ p2 :> 0)
+/\ owner = (p1 :> m1 @@ p2 :> m2)
+
+State 5: <N0(m1) line 62, col 10 to line 63, col 70 of module Netpoll>
+/\ lastpoll = TRUE
+/\ nms = 0
+/\ ran = FALSE
+/\ needspin = FALSE
+/\ sig = FALSE
+/\ pc = (m1 :> "k1" @@ m2 :> "f0" @@ m3 :> "parked")
+/\ pu = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ pollU = 0
+/\ ev = 0
+/\ peek = "e0"
+/\ buf = p1
+/\ expired = TRUE
+/\ spinning = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ created = TRUE
+/\ timer = (p1 :> 0 @@ p2 :> 0)
+/\ owner = (p1 :> m1 @@ p2 :> m2)
+
+State 6: <F0(m2) line 99, col 10 to line 104, col 70 of module Netpoll>
+/\ lastpoll = TRUE
+/\ nms = 0
+/\ ran = FALSE
+/\ needspin = FALSE
+/\ sig = FALSE
+/\ pc = (m1 :> "k1" @@ m2 :> "f2" @@ m3 :> "parked")
+/\ pu = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ pollU = 0
+/\ ev = 0
+/\ peek = "e0"
+/\ buf = p1
+/\ expired = TRUE
+/\ spinning = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ created = TRUE
+/\ timer = (p1 :> 0 @@ p2 :> 0)
+/\ owner = (p1 :> m1 @@ p2 :> m2)
+
+State 7: <F2(m2) line 105, col 10 to line 111, col 63 of module Netpoll>
+/\ lastpoll = TRUE
+/\ nms = 1
+/\ ran = FALSE
+/\ needspin = FALSE
+/\ sig = FALSE
+/\ pc = (m1 :> "k1" @@ m2 :> "f2r" @@ m3 :> "parked")
+/\ pu = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ pollU = 0
+/\ ev = 0
+/\ peek = "e0"
+/\ buf = p1
+/\ expired = TRUE
+/\ spinning = (m1 :> FALSE @@ m2 :> TRUE @@ m3 :> FALSE)
+/\ created = TRUE
+/\ timer = (p1 :> 0 @@ p2 :> 0)
+/\ owner = (p1 :> m1 @@ p2 :> m2)
+
+State 8: <F2R(m2) line 112, col 11 to line 118, col 71 of module Netpoll>
+/\ lastpoll = TRUE
+/\ nms = 1
+/\ ran = FALSE
+/\ needspin = FALSE
+/\ sig = FALSE
+/\ pc = (m1 :> "k1" @@ m2 :> "f3" @@ m3 :> "parked")
+/\ pu = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ pollU = 0
+/\ ev = 0
+/\ peek = "e0"
+/\ buf = p1
+/\ expired = TRUE
+/\ spinning = (m1 :> FALSE @@ m2 :> TRUE @@ m3 :> FALSE)
+/\ created = TRUE
+/\ timer = (p1 :> 0 @@ p2 :> 0)
+/\ owner = (p1 :> m1 @@ p2 :> m2)
+
+State 9: <F3(m2) line 119, col 10 to line 125, col 56 of module Netpoll>
+/\ lastpoll = TRUE
+/\ nms = 1
+/\ ran = FALSE
+/\ needspin = FALSE
+/\ sig = FALSE
+/\ pc = (m1 :> "k1" @@ m2 :> "f4" @@ m3 :> "parked")
+/\ pu = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ pollU = 0
+/\ ev = 0
+/\ peek = "e0"
+/\ buf = p1
+/\ expired = TRUE
+/\ spinning = (m1 :> FALSE @@ m2 :> TRUE @@ m3 :> FALSE)
+/\ created = TRUE
+/\ timer = (p1 :> 0 @@ p2 :> 0)
+/\ owner = (p1 :> m1 @@ p2 :> None)
+
+State 10: <K1(m1) line 75, col 10 to line 78, col 83 of module Netpoll>
+/\ lastpoll = TRUE
+/\ nms = 1
+/\ ran = FALSE
+/\ needspin = FALSE
+/\ sig = FALSE
+/\ pc = (m1 :> "running" @@ m2 :> "f4" @@ m3 :> "parked")
+/\ pu = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ pollU = 0
+/\ ev = 0
+/\ peek = "e0"
+/\ buf = p1
+/\ expired = TRUE
+/\ spinning = (m1 :> FALSE @@ m2 :> TRUE @@ m3 :> FALSE)
+/\ created = TRUE
+/\ timer = (p1 :> 0 @@ p2 :> 0)
+/\ owner = (p1 :> m1 @@ p2 :> None)
+
+State 11: <Yield(m1) line 91, col 13 to line 92, col 73 of module Netpoll>
+/\ lastpoll = TRUE
+/\ nms = 1
+/\ ran = FALSE
+/\ needspin = FALSE
+/\ sig = FALSE
+/\ pc = (m1 :> "f0" @@ m2 :> "f4" @@ m3 :> "parked")
+/\ pu = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ pollU = 0
+/\ ev = 0
+/\ peek = "e0"
+/\ buf = p1
+/\ expired = TRUE
+/\ spinning = (m1 :> FALSE @@ m2 :> TRUE @@ m3 :> FALSE)
+/\ created = TRUE
+/\ timer = (p1 :> 0 @@ p2 :> 0)
+/\ owner = (p1 :> m1 @@ p2 :> None)
+
+State 12: <F0(m1) line 99, col 10 to line 104, col 70 of module Netpoll>
+/\ lastpoll = TRUE
+/\ nms = 1
+/\ ran = FALSE
+/\ needspin = FALSE
+/\ sig = FALSE
+/\ pc = (m1 :> "f2" @@ m2 :> "f4" @@ m3 :> "parked")
+/\ pu = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ pollU = 0
+/\ ev = 0
+/\ peek = "e0"
+/\ buf = p1
+/\ expired = TRUE
+/\ spinning = (m1 :> FALSE @@ m2 :> TRUE @@ m3 :> FALSE)
+/\ created = TRUE
+/\ timer = (p1 :> 0 @@ p2 :> 0)
+/\ owner = (p1 :> m1 @@ p2 :> None)
+
+State 13: <F2(m1) line 105, col 10 to line 111, col 63 of module Netpoll>
+/\ lastpoll = TRUE
+/\ nms = 1
+/\ ran = FALSE
+/\ needspin = FALSE
+/\ sig = FALSE
+/\ pc = (m1 :> "f3" @@ m2 :> "f4" @@ m3 :> "parked")
+/\ pu = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ pollU = 0
+/\ ev = 0
+/\ peek = "e0"
+/\ buf = p1
+/\ expired = TRUE
+/\ spinning = (m1 :> FALSE @@ m2 :> TRUE @@ m3 :> FALSE)
+/\ created = TRUE
+/\ timer = (p1 :> 0 @@ p2 :> 0)
+/\ owner = (p1 :> m1 @@ p2 :> None)
+
+State 14: <F3(m1) line 119, col 10 to line 125, col 56 of module Netpoll>
+/\ lastpoll = TRUE
+/\ nms = 1
+/\ ran = FALSE
+/\ needspin = FALSE
+/\ sig = FALSE
+/\ pc = (m1 :> "f6" @@ m2 :> "f4" @@ m3 :> "parked")
+/\ pu = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ pollU = 0
+/\ ev = 0
+/\ peek = "e0"
+/\ buf = p1
+/\ expired = TRUE
+/\ spinning = (m1 :> FALSE @@ m2 :> TRUE @@ m3 :> FALSE)
+/\ created = TRUE
+/\ timer = (p1 :> 0 @@ p2 :> 0)
+/\ owner = (p1 :> None @@ p2 :> None)
+
+State 15: <F6(m1) line 132, col 10 to line 138, col 84 of module Netpoll>
+/\ lastpoll = FALSE
+/\ nms = 1
+/\ ran = FALSE
+/\ needspin = FALSE
+/\ sig = FALSE
+/\ pc = (m1 :> "f7" @@ m2 :> "f4" @@ m3 :> "parked")
+/\ pu = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ pollU = 0
+/\ ev = 0
+/\ peek = "e0"
+/\ buf = p1
+/\ expired = TRUE
+/\ spinning = (m1 :> FALSE @@ m2 :> TRUE @@ m3 :> FALSE)
+/\ created = TRUE
+/\ timer = (p1 :> 0 @@ p2 :> 0)
+/\ owner = (p1 :> None @@ p2 :> None)
+
+State 16: <F7(m1) line 142, col 10 to line 143, col 79 of module Netpoll>
+/\ lastpoll = FALSE
+/\ nms = 1
+/\ ran = FALSE
+/\ needspin = FALSE
+/\ sig = FALSE
+/\ pc = (m1 :> "f8" @@ m2 :> "f4" @@ m3 :> "parked")
+/\ pu = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ pollU = 0
+/\ ev = 0
+/\ peek = "e0"
+/\ buf = p1
+/\ expired = TRUE
+/\ spinning = (m1 :> FALSE @@ m2 :> TRUE @@ m3 :> FALSE)
+/\ created = TRUE
+/\ timer = (p1 :> 0 @@ p2 :> 0)
+/\ owner = (p1 :> None @@ p2 :> None)
+
+State 17: <F4(m2) line 126, col 10 to line 127, col 83 of module Netpoll>
+/\ lastpoll = FALSE
+/\ nms = 0
+/\ ran = FALSE
+/\ needspin = FALSE
+/\ sig = FALSE
+/\ pc = (m1 :> "f8" @@ m2 :> "f5" @@ m3 :> "parked")
+/\ pu = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ pollU = 0
+/\ ev = 0
+/\ peek = "e0"
+/\ buf = p1
+/\ expired = TRUE
+/\ spinning = (m1 :> FALSE @@ m2 :> TRUE @@ m3 :> FALSE)
+/\ created = TRUE
+/\ timer = (p1 :> 0 @@ p2 :> 0)
+/\ owner = (p1 :> None @@ p2 :> None)
+
+State 18: <F5(m2) line 128, col 10 to line 131, col 66 of module Netpoll>
+/\ lastpoll = FALSE
+/\ nms = 0
+/\ ran = FALSE
+/\ needspin = FALSE
+/\ sig = FALSE
+/\ pc = (m1 :> "f8" @@ m2 :> "f6" @@ m3 :> "parked")
+/\ pu = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ pollU = 0
+/\ ev = 0
+/\ peek = "e0"
+/\ buf = p1
+/\ expired = TRUE
+/\ spinning = (m1 :> FALSE @@ m2 :> TRUE @@ m3 :> FALSE)
+/\ created = TRUE
+/\ timer = (p1 :> 0 @@ p2 :> 0)
+/\ owner = (p1 :> None @@ p2 :> None)
+
+State 19: <Drain line 60, col 10 to line 61, col 62 of module Netpoll>
+/\ lastpoll = FALSE
+/\ nms = 0
+/\ ran = FALSE
+/\ needspin = FALSE
+/\ sig = FALSE
+/\ pc = (m1 :> "f8" @@ m2 :> "f6" @@ m3 :> "parked")
+/\ pu = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ pollU = 0
+/\ ev = 0
+/\ peek = "e0"
+/\ buf = None
+/\ expired = TRUE
+/\ spinning = (m1 :> FALSE @@ m2 :> TRUE @@ m3 :> FALSE)
+/\ created = TRUE
+/\ timer = (p1 :> 1 @@ p2 :> 0)
+/\ owner = (p1 :> None @@ p2 :> None)
+
+State 20: <F6(m2) line 132, col 10 to line 138, col 84 of module Netpoll>
+/\ lastpoll = FALSE
+/\ nms = 0
+/\ ran = FALSE
+/\ needspin = FALSE
+/\ sig = FALSE
+/\ pc = (m1 :> "f8" @@ m2 :> "parked" @@ m3 :> "parked")
+/\ pu = (m1 :> 0 @@ m2 :> 0 @@ m3 :> 0)
+/\ pollU = 0
+/\ ev = 0
+/\ peek = "e0"
+/\ buf = None
+/\ expired = TRUE
+/\ spinning = (m1 :> FALSE @@ m2 :> FALSE @@ m3 :> FALSE)
+/\ created = TRUE
+/\ timer = (p1 :> 1 @@ p2 :> 0)
+/\ owner = (p1 :> None @@ p2 :> None)
+
+State 21: Stuttering
+Finished checking temporal properties in 00s at 2026-12-31 20:53:58
+2352871 states generated, 877014 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 74.
+Finished in 01min 43s at (2026-12-31 20:53:58)

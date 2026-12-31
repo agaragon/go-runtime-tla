@@ -1,0 +1,102 @@
+TLC2 Version 2026.12.31.144741 (rev: 7695719)
+Running breadth-first search Model-Checking with fp 4 and seed 6756866177690381523 with 1 worker on 4 cores with 2731MB heap and 64MB offheap memory (Linux 6.18.44-fc-v5796 amd64, Ubuntu 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Starting... (2026-12-31 20:39:13)
+Implied-temporal checking--satisfiability problem has 2 branches.
+Computing initial states...
+Finished computing initial states: 2 distinct states generated at 2026-12-31 20:39:14.
+Error: Invariant NoLeftover is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ lock = "free"
+/\ key = "0"
+/\ timed = FALSE
+/\ a = "idle"
+/\ d = "start"
+/\ waiting = FALSE
+/\ sem = 0
+/\ ret = "none"
+/\ round = 1
+/\ asleepK = FALSE
+/\ woken = FALSE
+
+State 2: <DStart line 40, col 11 to line 44, col 60 of module Note>
+/\ lock = "free"
+/\ key = "0"
+/\ timed = TRUE
+/\ a = "idle"
+/\ d = "reg"
+/\ waiting = TRUE
+/\ sem = 0
+/\ ret = "none"
+/\ round = 1
+/\ asleepK = FALSE
+/\ woken = FALSE
+
+State 3: <Register line 62, col 13 to line 65, col 80 of module Note>
+/\ lock = "free"
+/\ key = "m"
+/\ timed = TRUE
+/\ a = "idle"
+/\ d = "ask"
+/\ waiting = TRUE
+/\ sem = 0
+/\ ret = "none"
+/\ round = 1
+/\ asleepK = FALSE
+/\ woken = FALSE
+
+State 4: <Ask line 67, col 8 to line 70, col 80 of module Note>
+/\ lock = "free"
+/\ key = "m"
+/\ timed = TRUE
+/\ a = "idle"
+/\ d = "sleep"
+/\ waiting = TRUE
+/\ sem = -1
+/\ ret = "none"
+/\ round = 1
+/\ asleepK = FALSE
+/\ woken = FALSE
+
+State 5: <STimeout line 81, col 13 to line 87, col 71 of module Note>
+/\ lock = "free"
+/\ key = "m"
+/\ timed = TRUE
+/\ a = "idle"
+/\ d = "cancel"
+/\ waiting = TRUE
+/\ sem = -1
+/\ ret = "none"
+/\ round = 1
+/\ asleepK = FALSE
+/\ woken = FALSE
+
+State 6: <Cancel line 88, col 11 to line 93, col 78 of module Note>
+/\ lock = "free"
+/\ key = "0"
+/\ timed = TRUE
+/\ a = "idle"
+/\ d = "return"
+/\ waiting = TRUE
+/\ sem = -1
+/\ ret = "no"
+/\ round = 1
+/\ asleepK = FALSE
+/\ woken = FALSE
+
+State 7: <DReturn line 95, col 12 to line 97, col 68 of module Note>
+/\ lock = "free"
+/\ key = "0"
+/\ timed = TRUE
+/\ a = "idle"
+/\ d = "start"
+/\ waiting = FALSE
+/\ sem = -1
+/\ ret = "no"
+/\ round = 2
+/\ asleepK = FALSE
+/\ woken = FALSE
+
+67 states generated, 44 distinct states found, 10 states left on queue.
+The depth of the complete state graph search is 7.
+Finished in 01s at (2026-12-31 20:39:14)

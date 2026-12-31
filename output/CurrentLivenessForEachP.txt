@@ -1,0 +1,39 @@
+TLC2 Version 2026.12.31.144741 (rev: 7695719)
+Running breadth-first search Model-Checking with fp 46 and seed 8968461118156737320 with 1 worker on 4 cores with 2731MB heap and 64MB offheap memory (Linux 6.18.44-fc-v5796 amd64, Ubuntu 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Starting... (2026-12-31 20:43:53)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-31 20:43:53.
+Checking temporal properties for the current state space with 11600 total distinct states at (2026-12-31 20:43:56)
+Finished checking temporal properties in 00s at 2026-12-31 20:43:56
+Progress(18) at 2026-12-31 20:43:56: 31,971 states generated (31,971 s/min), 11,611 distinct states found (11,611 ds/min), 2,996 states left on queue.
+Checking temporal properties for the current state space with 351419 total distinct states at (2026-12-31 20:44:56)
+Finished checking temporal properties in 11s at 2026-12-31 20:45:08
+Progress(33) at 2026-12-31 20:45:08: 1,222,575 states generated (1,190,604 s/min), 351,419 distinct states found (339,808 ds/min), 50,999 states left on queue.
+Checking temporal properties for the current state space with 685060 total distinct states at (2026-12-31 20:46:08)
+Finished checking temporal properties in 26s at 2026-12-31 20:46:34
+Progress(38) at 2026-12-31 20:46:34: 2,461,077 states generated (1,238,502 s/min), 685,061 distinct states found (333,642 ds/min), 81,377 states left on queue.
+Progress(41) at 2026-12-31 20:47:34: 3,686,712 states generated (1,225,635 s/min), 995,780 distinct states found (310,719 ds/min), 92,163 states left on queue.
+Checking temporal properties for the current state space with 1284570 total distinct states at (2026-12-31 20:48:34)
+Finished checking temporal properties in 01min 02s at 2026-12-31 20:49:37
+Progress(44) at 2026-12-31 20:49:37: 4,892,498 states generated (1,205,786 s/min), 1,284,590 distinct states found (288,810 ds/min), 87,152 states left on queue.
+Progress(47) at 2026-12-31 20:50:37: 5,913,769 states generated (1,021,271 s/min), 1,526,688 distinct states found (242,098 ds/min), 80,038 states left on queue.
+Progress(51) at 2026-12-31 20:51:37: 7,053,377 states generated (1,139,608 s/min), 1,803,891 distinct states found (277,203 ds/min), 81,329 states left on queue.
+Progress(54) at 2026-12-31 20:52:37: 8,254,684 states generated (1,201,307 s/min), 2,083,945 distinct states found (280,054 ds/min), 73,325 states left on queue.
+Checking temporal properties for the current state space with 2337398 total distinct states at (2026-12-31 20:53:37)
+Finished checking temporal properties in 02min 20s at 2026-12-31 20:55:58
+Progress(58) at 2026-12-31 20:55:58: 9,369,255 states generated (1,114,571 s/min), 2,337,420 distinct states found (253,475 ds/min), 62,224 states left on queue.
+Progress(63) at 2026-12-31 20:56:58: 10,368,118 states generated (998,863 s/min), 2,552,150 distinct states found (214,730 ds/min), 39,857 states left on queue.
+Progress(83) at 2026-12-31 20:57:58: 11,448,283 states generated (1,080,165 s/min), 2,770,350 distinct states found (218,200 ds/min), 1,146 states left on queue.
+Progress(96) at 2026-12-31 20:57:59: 11,469,702 states generated, 2,774,259 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 2774259 total distinct states at (2026-12-31 20:57:59)
+Finished checking temporal properties in 02min 29s at 2026-12-31 21:00:29
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 1.3E-6
+  based on the actual fingerprints:  val = 1.7E-6
+11469702 states generated, 2774259 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 96.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 6 and the 95th percentile is 3).
+Finished in 16min 37s at (2026-12-31 21:00:29)
